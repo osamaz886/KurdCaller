@@ -40,6 +40,18 @@ h3{text-align:center;margin-bottom:16px}
 .sel{display:flex;gap:8px;margin:8px 0}.sel select{flex:1;padding:9px;border:0;border-radius:12px;background:var(--card);color:var(--tx)}
 .top{display:flex;justify-content:space-between;align-items:center}.gear{border:0;background:var(--card);color:var(--tx);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}.sel{flex-direction:column}.tg{display:flex;gap:12px;align-items:center;padding:12px;margin:8px 0;border-radius:16px;background:var(--card);color:var(--tx);text-decoration:none}.tg i{display:flex;width:46px;height:46px;border-radius:50%;background:#2a8fd6;color:#fff;align-items:center;justify-content:center}.tg small{display:block;color:var(--mut)}.ver{text-align:center;color:var(--mut);font-size:12px;margin:10px}
 .sheet{max-height:92vh;overflow:auto}.menu button{width:100%;padding:13px;margin-bottom:6px;border:0;border-radius:12px;background:var(--card);color:var(--tx);font-size:14px}#bar{position:fixed;bottom:0;left:0;right:0;display:none;gap:8px;padding:12px;background:var(--sheet);border-top:1px solid var(--line);z-index:50}#bar button{flex:1;padding:13px;border:0;border-radius:14px;background:var(--ac);color:#fff}.contact.on{background:var(--card);box-shadow:inset 0 0 0 2px var(--ac);border-radius:14px;padding-inline:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sheet);border-top:1px solid var(--line);padding:8px 0 10px;z-index:40}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:12px}nav i{display:flex;justify-content:center;width:60px;margin:0 auto 3px;padding:4px;border-radius:20px}
+nav button.on{color:var(--ac);font-weight:700}nav button.on i{background:var(--card)}
+.fab{bottom:92px}.list{padding-bottom:180px}.page{display:none;padding:4px 16px 100px}
+body[data-tab=call] #pcall,body[data-tab=msg] #pmsg{display:block}
+body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){display:none}
+.page input,.page textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--tx);padding:13px;font-size:16px;margin-bottom:8px;outline:0}
+#dial{border:0;text-align:center;font-size:30px}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px 26px;justify-content:center}
+.pad button{height:64px;border:0;border-radius:50%;background:var(--card);color:var(--tx);font-size:24px}
+.row{display:grid;grid-template-columns:repeat(3,72px);gap:26px;justify-content:center;margin:12px 0}.row button{height:64px;border:0;background:none;color:var(--mut);font-size:22px}
+.row .go{grid-column:2;border-radius:50%;background:#1fa855;color:#fff;display:flex;align-items:center;justify-content:center}.row .go+button{grid-column:3;grid-row:1}
 </style>
 </head>
 <body>
@@ -55,6 +67,20 @@ h3{text-align:center;margin-bottom:16px}
   <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
 </div>
 
+<div class="page" id="pcall">
+  <input id="dial" type="tel" dir="ltr" oninput="dialApps.innerHTML = appLinks(this.value)">
+  <div class="apps" id="dialApps"></div>
+  <div class="pad" dir="ltr"><button onclick="tap('1')">1</button><button onclick="tap('2')">2</button><button onclick="tap('3')">3</button><button onclick="tap('4')">4</button><button onclick="tap('5')">5</button><button onclick="tap('6')">6</button><button onclick="tap('7')">7</button><button onclick="tap('8')">8</button><button onclick="tap('9')">9</button><button onclick="tap('*')">*</button><button onclick="tap('0')">0</button><button onclick="tap('#')">#</button></div>
+  <div class="row"><button class="go" onclick="dialCall()"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button><button onclick="dial.value = dial.value.slice(0,-1); dial.oninput()">⌫</button></div>
+  <div id="rcall"></div>
+</div>
+<div class="page" id="pmsg">
+  <input id="mNum" type="tel" dir="auto" data-p="phone">
+  <textarea id="mText" rows="4" data-p="write"></textarea>
+  <button class="btn" onclick="sendMsg()" data-t="send"></button>
+  <div id="rmsg"></div>
+</div>
+<nav><button data-tab="call" onclick="showTab('call')"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span data-t="tcall"></span></button><button data-tab="list" onclick="showTab('list')"><i><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 7M18 15c3 .5 4 3 4 6"/></svg></i><span data-t="tlist"></span></button><button data-tab="msg" onclick="showTab('msg')"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span data-t="tmsg"></span></button></nav>
 <div id="lookup"></div>
 <div class="list" id="list"></div>
 
@@ -107,6 +133,7 @@ h3{text-align:center;margin-bottom:16px}
     <h3 data-t="settings"></h3>
     <div class="sel"><select id="fLang" onchange="applyLang()"><option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option><option value="fa">فارسی</option></select><select id="fNum" onchange="applyLang()"><option value="auto" data-t="auto"></option><option value="en">123</option><option value="ar">١٢٣</option><option value="fa">۱۲۳</option></select></div>
     <div class="menu">
+      <button onclick="closeSheets(); importPhone(true)" data-t="import"></button>
       <button onclick="shareApp()" data-t="shareapp"></button>
       <button onclick="backup()" data-t="backup"></button>
       <button onclick="fileIn.click()" data-t="restore"></button>
@@ -123,7 +150,7 @@ h3{text-align:center;margin-bottom:16px}
 <div class="toast" id="toast"></div>
 
 <script>
-const T = {"none": ["هیچ شتێک هەڵنەبژێردراوە", "لم يتم تحديد شيء", "Nothing selected", "Seçim yok", "چیزی انتخاب نشده"], "badfile": ["فایلەکە دروست نییە", "الملف غير صالح", "Invalid file", "Geçersiz dosya", "فایل نامعتبر است"], "all": ["هەموو", "الكل", "All", "Tümü", "همه"], "share": ["شێرکردن", "مشاركة", "Share", "Paylaş", "اشتراک"], "select": ["هەڵبژاردن و شێرکردن", "تحديد ومشاركة", "Select and share", "Seç ve paylaş", "انتخاب و اشتراک"], "restore": ["گەڕاندنەوەی ناوەکان", "استعادة الأسماء", "Restore contacts", "Kişileri geri yükle", "بازیابی مخاطبین"], "backup": ["خەزنکردن لە Drive یان فایل", "حفظ في Drive أو ملف", "Back up to Drive or file", "Drive veya dosyaya yedekle", "پشتیبان در Drive یا فایل"], "shareapp": ["شێرکردنی ئەپ", "مشاركة التطبيق", "Share app", "Uygulamayı paylaş", "اشتراک برنامه"], "version": ["وەشانی ئەپ", "الإصدار", "Version", "Sürüm", "نسخه"], "contactme": ["پەیوەندیم پێوە بکە", "تواصل معي", "Contact me", "Bana ulaşın", "تماس با من"], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar", "تنظیمات"], "title": ["پەیوەند","پەیوەند","Peywend","Peywend","پەیوەند"], "count": ["کۆنتاکت", "جهة اتصال", "contacts", "kişi", "مخاطب"], "search": ["گەڕان بە ناو یان ژمارە", "ابحث بالاسم أو الرقم", "Search name or number", "İsim veya numara ara", "جستجوی نام یا شماره"], "me": ["زانیارییەکانم", "ملفي الشخصي", "My profile", "Profilim", "نمایه من"], "tap": ["بۆ گۆڕین کرتە بکە", "اضغط للتعديل", "Tap to edit", "Düzenlemek için dokunun", "برای ویرایش لمس کنید"], "empty": ["هیچ کۆنتاکتێک نییە", "لا توجد جهات اتصال", "No contacts", "Kişi yok", "مخاطبی نیست"], "call": ["تەلەفۆن", "اتصال", "Call", "Ara", "تماس"], "sms": ["نامە", "رسالة", "Message", "Mesaj", "پیام"], "mail": ["پۆستی ئەلیکترۆنی", "البريد", "Email", "E-posta", "ایمیل"], "wa": ["واتسئاپ", "واتساب", "WhatsApp", "WhatsApp", "واتساپ"], "tg": ["تێلێگرام", "تيليجرام", "Telegram", "Telegram", "تلگرام"], "vb": ["ڤایبەر", "فايبر", "Viber", "Viber", "وایبر"], "sg": ["سیگناڵ", "سيجنال", "Signal", "Signal", "سیگنال"], "hint": ["کرتە لە ئەپێک بکە بۆ بینینی ئەکاونتەکە", "اضغط على تطبيق لرؤية الحساب", "Tap an app to see the account", "Hesabı görmek için bir uygulamaya dokunun", "برای دیدن حساب روی برنامه بزنید"], "edit": ["گۆڕانکاری", "تعديل", "Edit", "Düzenle", "ویرایش"], "del": ["سڕینەوە", "حذف", "Delete", "Sil", "حذف"], "sure": ["دووبارە کرتە بکە بۆ سڕینەوە", "اضغط مرة أخرى للحذف", "Tap again to delete", "Silmek için tekrar dokunun", "برای حذف دوباره بزنید"], "new": ["کۆنتاکتی نوێ", "جهة اتصال جديدة", "New contact", "Yeni kişi", "مخاطب جدید"], "name": ["ناو", "الاسم", "Name", "Ad", "نام"], "phone": ["ژمارەی مۆبایل", "رقم الهاتف", "Phone number", "Telefon numarası", "شماره موبایل"], "save": ["خەزنکردن", "حفظ", "Save", "Kaydet", "ذخیره"], "close": ["داخستن", "إغلاق", "Close", "Kapat", "بستن"], "nonum": ["ژمارە نییە", "لا يوجد رقم", "No number", "Numara yok", "شماره‌ای نیست"], "nomail": ["پۆستی ئەلیکترۆنی نییە", "لا يوجد بريد", "No email", "E-posta yok", "ایمیلی نیست"], "needname": ["ناو یان ژمارە بنووسە", "اكتب اسمًا أو رقمًا", "Enter a name or number", "Ad veya numara girin", "نام یا شماره بنویسید"], "saved": ["خەزن کرا", "تم الحفظ", "Saved", "Kaydedildi", "ذخیره شد"], "deleted": ["سڕایەوە", "تم الحذف", "Deleted", "Silindi", "حذف شد"], "auto": ["ژمارە: بەپێی زمان", "الأرقام: حسب اللغة", "Numbers: auto", "Rakamlar: otomatik", "اعداد: خودکار"]};
+const T = {"send": ["ناردن", "إرسال", "Send", "Gönder", "ارسال"], "write": ["نامەکەت بنووسە", "اكتب رسالتك", "Write your message", "Mesajınızı yazın", "پیام خود را بنویسید"], "norecent": ["هێشتا هیچ نییە", "لا شيء بعد", "Nothing yet", "Henüz yok", "هنوز چیزی نیست"], "tmsg": ["نامە", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "tlist": ["ناوەکان", "الأسماء", "Contacts", "Kişiler", "مخاطبین"], "tcall": ["پەیوەندی", "الاتصال", "Calls", "Arama", "تماس"], "noperm": ["مۆڵەتی کۆنتاکت بدە", "اسمح بالوصول إلى جهات الاتصال", "Allow contacts permission", "Kişiler iznini verin", "اجازه دسترسی به مخاطبین را بدهید"], "import": ["هێنانی ناوەکانی مۆبایل", "استيراد أسماء الهاتف", "Import phone contacts", "Telefon kişilerini aktar", "وارد کردن مخاطبین گوشی"], "none": ["هیچ شتێک هەڵنەبژێردراوە", "لم يتم تحديد شيء", "Nothing selected", "Seçim yok", "چیزی انتخاب نشده"], "badfile": ["فایلەکە دروست نییە", "الملف غير صالح", "Invalid file", "Geçersiz dosya", "فایل نامعتبر است"], "all": ["هەموو", "الكل", "All", "Tümü", "همه"], "share": ["شێرکردن", "مشاركة", "Share", "Paylaş", "اشتراک"], "select": ["هەڵبژاردن و شێرکردن", "تحديد ومشاركة", "Select and share", "Seç ve paylaş", "انتخاب و اشتراک"], "restore": ["گەڕاندنەوەی ناوەکان", "استعادة الأسماء", "Restore contacts", "Kişileri geri yükle", "بازیابی مخاطبین"], "backup": ["خەزنکردن لە Drive یان فایل", "حفظ في Drive أو ملف", "Back up to Drive or file", "Drive veya dosyaya yedekle", "پشتیبان در Drive یا فایل"], "shareapp": ["شێرکردنی ئەپ", "مشاركة التطبيق", "Share app", "Uygulamayı paylaş", "اشتراک برنامه"], "version": ["وەشانی ئەپ", "الإصدار", "Version", "Sürüm", "نسخه"], "contactme": ["پەیوەندیم پێوە بکە", "تواصل معي", "Contact me", "Bana ulaşın", "تماس با من"], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar", "تنظیمات"], "title": ["پەیوەند","پەیوەند","Peywend","Peywend","پەیوەند"], "count": ["کۆنتاکت", "جهة اتصال", "contacts", "kişi", "مخاطب"], "search": ["گەڕان بە ناو یان ژمارە", "ابحث بالاسم أو الرقم", "Search name or number", "İsim veya numara ara", "جستجوی نام یا شماره"], "me": ["زانیارییەکانم", "ملفي الشخصي", "My profile", "Profilim", "نمایه من"], "tap": ["بۆ گۆڕین کرتە بکە", "اضغط للتعديل", "Tap to edit", "Düzenlemek için dokunun", "برای ویرایش لمس کنید"], "empty": ["هیچ کۆنتاکتێک نییە", "لا توجد جهات اتصال", "No contacts", "Kişi yok", "مخاطبی نیست"], "call": ["تەلەفۆن", "اتصال", "Call", "Ara", "تماس"], "sms": ["نامە", "رسالة", "Message", "Mesaj", "پیام"], "mail": ["پۆستی ئەلیکترۆنی", "البريد", "Email", "E-posta", "ایمیل"], "wa": ["واتسئاپ", "واتساب", "WhatsApp", "WhatsApp", "واتساپ"], "tg": ["تێلێگرام", "تيليجرام", "Telegram", "Telegram", "تلگرام"], "vb": ["ڤایبەر", "فايبر", "Viber", "Viber", "وایبر"], "sg": ["سیگناڵ", "سيجنال", "Signal", "Signal", "سیگنال"], "hint": ["کرتە لە ئەپێک بکە بۆ بینینی ئەکاونتەکە", "اضغط على تطبيق لرؤية الحساب", "Tap an app to see the account", "Hesabı görmek için bir uygulamaya dokunun", "برای دیدن حساب روی برنامه بزنید"], "edit": ["گۆڕانکاری", "تعديل", "Edit", "Düzenle", "ویرایش"], "del": ["سڕینەوە", "حذف", "Delete", "Sil", "حذف"], "sure": ["دووبارە کرتە بکە بۆ سڕینەوە", "اضغط مرة أخرى للحذف", "Tap again to delete", "Silmek için tekrar dokunun", "برای حذف دوباره بزنید"], "new": ["کۆنتاکتی نوێ", "جهة اتصال جديدة", "New contact", "Yeni kişi", "مخاطب جدید"], "name": ["ناو", "الاسم", "Name", "Ad", "نام"], "phone": ["ژمارەی مۆبایل", "رقم الهاتف", "Phone number", "Telefon numarası", "شماره موبایل"], "save": ["خەزنکردن", "حفظ", "Save", "Kaydet", "ذخیره"], "close": ["داخستن", "إغلاق", "Close", "Kapat", "بستن"], "nonum": ["ژمارە نییە", "لا يوجد رقم", "No number", "Numara yok", "شماره‌ای نیست"], "nomail": ["پۆستی ئەلیکترۆنی نییە", "لا يوجد بريد", "No email", "E-posta yok", "ایمیلی نیست"], "needname": ["ناو یان ژمارە بنووسە", "اكتب اسمًا أو رقمًا", "Enter a name or number", "Ad veya numara girin", "نام یا شماره بنویسید"], "saved": ["خەزن کرا", "تم الحفظ", "Saved", "Kaydedildi", "ذخیره شد"], "deleted": ["سڕایەوە", "تم الحذف", "Deleted", "Silindi", "حذف شد"], "auto": ["ژمارە: بەپێی زمان", "الأرقام: حسب اللغة", "Numbers: auto", "Rakamlar: otomatik", "اعداد: خودکار"]};
 const LANGS = ['ku','ar','en','tr','fa'];
 let lang = localStorage.getItem('lang') || 'ku', numMode = localStorage.getItem('numMode') || 'auto';
 const tr = k => T[k][LANGS.indexOf(lang)];
@@ -135,8 +162,9 @@ function applyLang() {
   document.title = tr('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = tr(e.dataset.t));
   document.querySelectorAll('[data-p]').forEach(e => e.placeholder = tr(e.dataset.p));
-  document.getElementById('ver').textContent = ku('1.1');
+  document.getElementById('ver').textContent = ku('1.3');
   render();
+  renderRecent();
 }
 let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
 let profile = JSON.parse(localStorage.getItem('profile') || '{"name":"پرۆفایلی من","phone":"","email":""}');
@@ -224,8 +252,8 @@ function label(c) { return group(c) < 2 ? c.name : ku(c.phone || c.name); }
 
 let sel = null;
 const APP_URL = '__APP_URL__';
-function startSelect() { sel = new Set(); closeSheets(); bar.style.display = 'flex'; render(); }
-function stopSelect() { sel = null; bar.style.display = 'none'; render(); }
+function startSelect() { showTab('list'); sel = new Set(); closeSheets(); bar.style.display = 'flex'; render(); }
+function stopSelect() { if (!sel) return; sel = null; bar.style.display = 'none'; render(); }
 function selectAll() { sel = new Set(contacts.map((c, i) => i)); render(); }
 
 async function sendFile(name, text, type) {
@@ -276,6 +304,78 @@ async function shareApp() {
   } catch (e) { console.log(e); }
 }
 
+const keyOf = c => intl(c.phone) || c.name.trim().toLowerCase();
+let removed = JSON.parse(localStorage.getItem('removed') || '[]');
+function forget(c) { removed.push(keyOf(c)); localStorage.setItem('removed', JSON.stringify(removed)); }
+
+let importing = false;
+async function importPhone(manual) {
+  const C = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts;
+  if (!C || importing) return;
+  importing = true;
+  try {
+    const perm = await C.requestPermissions();
+    if (perm.contacts !== 'granted') return toast(tr('noperm'));
+    const res = await C.getContacts({ projection: { name: true, phones: true, emails: true } });
+    if (manual) { removed = []; localStorage.removeItem('removed'); }
+    const have = new Set(contacts.map(keyOf)), skip = new Set(removed);
+    let added = 0;
+    for (const p of res.contacts) {
+      const name = (p.name && p.name.display) || '';
+      const email = (p.emails && p.emails[0] && p.emails[0].address) || '';
+      const phones = (p.phones || []).map(x => x.number).filter(Boolean);
+      for (const phone of phones.length ? phones : ['']) {
+        const c = { name, phone, email }, k = keyOf(c);
+        if (!k || have.has(k) || skip.has(k)) continue;
+        contacts.push(c); have.add(k); added++;
+      }
+    }
+    if (added) { save(); render(); }
+    if (manual || added) toast(tr('saved') + ' +' + ku(added));
+  } catch (e) { console.log(e); toast(tr('noperm')); }
+  finally { importing = false; }
+}
+
+let recent = JSON.parse(localStorage.getItem('recent') || '[]');
+function addRecent(type, phone) {
+  recent = [{type, phone}, ...recent.filter(r => r.type !== type || r.phone !== phone)].slice(0, 60);
+  localStorage.setItem('recent', JSON.stringify(recent));
+  renderRecent();
+}
+function renderRecent() {
+  for (const type of ['call', 'msg']) {
+    const items = recent.filter(r => r.type === type).slice(0, 20);
+    document.getElementById('r' + type).innerHTML = items.map(r => {
+      const c = contacts.find(x => x.phone && intl(x.phone) === intl(r.phone));
+      return `<div class="contact" data-n="${esc(r.phone)}" onclick="pick('${type}', this.dataset.n)"><b dir="auto">${esc(c && c.name ? c.name : ku(r.phone))}</b></div>`;
+    }).join('') || `<div class="empty">${tr('norecent')}</div>`;
+  }
+}
+function pick(type, n) {
+  if (type === 'call') { dial.value = n; dial.oninput(); } else mNum.value = n;
+  scrollTo(0, 0);
+}
+function showTab(t) {
+  stopSelect();
+  document.body.dataset.tab = t;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  renderRecent();
+}
+function tap(k) { dial.value += k; dial.oninput(); }
+function dialCall() {
+  const n = digits(dial.value).trim();
+  if (!n) return toast(tr('nonum'));
+  addRecent('call', n);
+  addRecent('call', contacts[currentIdx].phone);
+  location.href = 'tel:' + encodeURIComponent(n).replace('%2B', '+');
+}
+function sendMsg() {
+  const n = digits(mNum.value).replace(/[^\d+]/g, '');
+  if (!n) return toast(tr('nonum'));
+  addRecent('msg', n);
+  location.href = 'sms:' + n + '?body=' + encodeURIComponent(mText.value);
+}
+
 function closeSheets() {
   document.querySelectorAll('.overlay').forEach(o => o.classList.remove('show'));
 }
@@ -297,6 +397,7 @@ function doCall() {
 }
 function doSms() {
   if (!contacts[currentIdx].phone) return toast(tr('nonum'));
+  addRecent('msg', contacts[currentIdx].phone);
   location.href = 'sms:' + contacts[currentIdx].phone;
 }
 function doWhats() {
@@ -313,6 +414,7 @@ function doEdit() { closeSheets(); openForm(currentIdx); }
 function doDelete() {
   const label = document.querySelector('.del span');
   if (label.textContent === tr('del')) { label.textContent = tr('sure'); return; }
+  forget(contacts[currentIdx]);
   contacts.splice(currentIdx, 1);
   save(); render(); closeSheets();
   toast(tr('deleted'));
@@ -330,7 +432,7 @@ function saveContact() {
   const name = fName.value.trim(), phone = fPhone.value.trim(), email = fEmail.value.trim();
   if (!name && !phone) return toast(tr('needname'));
   if (editIdx === null) contacts.push({name, phone, email});
-  else contacts[editIdx] = {name, phone, email};
+  else { if (keyOf(contacts[editIdx]) !== keyOf({name, phone, email})) forget(contacts[editIdx]); contacts[editIdx] = {name, phone, email}; }
   save(); render(); closeSheets();
   toast('پاشەکەوت کرا');
 }
@@ -346,10 +448,12 @@ function saveProfile() {
   profile.phone = pPhoneInput.value.trim();
   profile.email = pEmailInput.value.trim();
   save(); render(); closeSheets();
-  toast('پرۆفایل نوێ کرایەوە');
+  toast(tr('saved'));
 }
 
 fLang.value = lang; fNum.value = numMode; applyLang();
+showTab('list');
+importPhone(false);
 </script>
 </body>
 </html>
