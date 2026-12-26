@@ -162,7 +162,7 @@ function applyLang() {
   document.title = tr('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = tr(e.dataset.t));
   document.querySelectorAll('[data-p]').forEach(e => e.placeholder = tr(e.dataset.p));
-  document.getElementById('ver').textContent = ku('1.3');
+  document.getElementById('ver').textContent = ku('2.0');
   render();
   renderRecent();
 }
@@ -367,7 +367,7 @@ function dialCall() {
   if (!n) return toast(tr('nonum'));
   addRecent('call', n);
   addRecent('call', contacts[currentIdx].phone);
-  location.href = 'tel:' + encodeURIComponent(n).replace('%2B', '+');
+  phoneCall(n);
 }
 function sendMsg() {
   const n = digits(mNum.value).replace(/[^\d+]/g, '');
@@ -375,6 +375,12 @@ function sendMsg() {
   addRecent('msg', n);
   location.href = 'sms:' + n + '?body=' + encodeURIComponent(mText.value);
 }
+
+function phoneCall(n) {
+  if (window.Native) Native.call(n);
+  else location.href = 'tel:' + encodeURIComponent(n).replace('%2B', '+');
+}
+function dialFromIntent(n) { closeSheets(); showTab('call'); dial.value = n; dial.oninput(); }
 
 function closeSheets() {
   document.querySelectorAll('.overlay').forEach(o => o.classList.remove('show'));
@@ -393,7 +399,7 @@ function showActions(i) {
 
 function doCall() {
   if (!contacts[currentIdx].phone) return toast(tr('nonum'));
-  location.href = 'tel:' + contacts[currentIdx].phone;
+  phoneCall(contacts[currentIdx].phone);
 }
 function doSms() {
   if (!contacts[currentIdx].phone) return toast(tr('nonum'));
@@ -454,6 +460,8 @@ function saveProfile() {
 fLang.value = lang; fNum.value = numMode; applyLang();
 showTab('list');
 importPhone(false);
+const first = window.Native && Native.pending();
+if (first) dialFromIntent(first);
 </script>
 </body>
 </html>
