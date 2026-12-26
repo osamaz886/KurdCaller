@@ -1,0 +1,35 @@
+name: Build APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: mkdir -p www && sed "s#__APP_URL__#https://github.com/${{ github.repository }}/releases/latest#" index.html > www/index.html
+      - run: npm install
+      - run: npx cap add android
+      - name: Logo
+        run: |
+          res=android/app/src/main/res
+          rm -rf $res/mipmap-anydpi-v26
+          for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=$res/mipmap-${p%:*}; s=${p#*:}
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do convert icon.png -resize ${s}x${s} $d/$n.png; done
+          done
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contacts-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk peywend.apk
+          gh release create v${{ github.run_number }} peywend.apk --title "Peywend ${{ github.run_number }}" --notes "APK"
