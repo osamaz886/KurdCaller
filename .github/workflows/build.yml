@@ -4,7 +4,7 @@ permissions:
   contents: write
 jobs:
   apk:
-    runs-on: ubuntu-latest
+              gh release create v${{ github.run_number }} peywend.apk --generate-notes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
