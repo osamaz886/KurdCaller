@@ -8,9 +8,11 @@ import android.view.*;
 import android.widget.*;
 
 public class CallActivity extends Activity {
-    private TextView who, state;
+    private TextView face, who, num, state, date;
+    private int last = -1;
+    private final Handler timer = new Handler(Looper.getMainLooper());
+    private final Runnable hide = () -> moveTaskToBack(true);
     private Button mute, speaker, answer, end;
-    private PowerManager.WakeLock near;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -22,8 +24,20 @@ public class CallActivity extends Activity {
         root.setBackgroundColor(0xFF1C3D5A);
         root.setPadding(40, 40, 40, 40);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        who = text(root, 30);
-        state = text(root, 16);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER);
+        card.setPadding(30, 30, 30, 10);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{0xFF19B5A5, 0xFF1747B8});
+        bg.setCornerRadius(60);
+        card.setBackground(bg);
+        root.addView(card, new LinearLayout.LayoutParams(-1, -2));
+        face = text(card, 36);
+        who = text(card, 26);
+        num = text(card, 20);
+        state = text(card, 16);
+        date = text(card, 13);
         String[] keys = {"123", "456", "789", "*0#"};
         for (String line : keys) {
             LinearLayout row = row(root);
@@ -53,33 +67,43 @@ public class CallActivity extends Activity {
             else c.disconnect();
         });
         setContentView(root);
-        near = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "peywend:near");
     }
 
     @Override protected void onResume() {
         super.onResume();
         CallService.onChange = () -> runOnUiThread(this::refresh);
-        if (!near.isHeld()) near.acquire(3600000);
+        last = -1;
         refresh();
     }
 
     @Override protected void onPause() {
         super.onPause();
-        if (near.isHeld()) near.release();
+        timer.removeCallbacks(hide);
     }
 
     private void refresh() {
         Call c = CallService.current();
         if (c == null) { finish(); return; }
-        Call.Details d = c.getDetails();
-        who.setText(d.getHandle() == null ? "ژمارەی نادیار" : d.getHandle().getSchemeSpecificPart());
+        String name = CallService.me.name(c);
+        face.setText("👤");
+        who.setText(name);
+        num.setText(CallService.number(c));
+        state.setText(CallService.stateText(c));
+        date.setText(CallService.dates.get(c));
         int s = c.getState();
-        state.setText(s == Call.STATE_RINGING ? "تەلەفۆن دێت" : s == Call.STATE_ACTIVE ? "لە قسەکردندا" : s == Call.STATE_HOLDING ? "ڕاگیراوە" : "چاوەڕوان بە...");
+        if (s != last) { last = s; restartTimer(); }
         answer.setVisibility(s == Call.STATE_RINGING ? View.VISIBLE : View.GONE);
         CallAudioState a = audio();
         mute.setAlpha(a != null && a.isMuted() ? 1f : 0.6f);
         speaker.setAlpha(a != null && a.getRoute() == CallAudioState.ROUTE_SPEAKER ? 1f : 0.6f);
     }
+
+    private void restartTimer() {
+        timer.removeCallbacks(hide);
+        if (last != Call.STATE_RINGING) timer.postDelayed(hide, 10000);
+    }
+
+    @Override public void onUserInteraction() { if (last != -1) restartTimer(); }
 
     private CallAudioState audio() { return CallService.me == null ? null : CallService.me.getCallAudioState(); }
 
@@ -95,7 +119,7 @@ public class CallActivity extends Activity {
         t.setTextSize(size);
         t.setTextColor(Color.WHITE);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(0, 0, 0, 30);
+        t.setPadding(0, 0, 0, 12);
         p.addView(t);
         return t;
     }
