@@ -35,9 +35,59 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
+        if (code == 6) getBridge().getWebView().evaluateJavascript("renderInbox()", null);
         if (code != 5) return;
         if (hasContacts()) getBridge().getWebView().evaluateJavascript("importPhone(false)", null);
         askRole();
+    }
+
+    // وێنە بچووکەکانی کۆنتاکتەکان: [[ژمارە, وێنە], ...]
+    @JavascriptInterface
+    public String photos() {
+        org.json.JSONArray all = new org.json.JSONArray();
+        if (!hasContacts()) return all.toString();
+        try (android.database.Cursor c = getContentResolver().query(
+                android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                new String[]{"data1", "photo_thumb_uri"}, "photo_thumb_uri IS NOT NULL", null, null)) {
+            while (c != null && all.length() < 500 && c.moveToNext()) {
+                try (java.io.InputStream in = getContentResolver().openInputStream(Uri.parse(c.getString(1)))) {
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                    all.put(new org.json.JSONArray().put(c.getString(0)).put("data:image/jpeg;base64,"
+                            + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)));
+                } catch (Exception e) { /* وێنەی تێکچوو */ }
+            }
+        } catch (Exception e) { /* بێ مۆڵەت */ }
+        return all.toString();
+    }
+
+    @JavascriptInterface
+    public boolean hasSms() {
+        return Build.VERSION.SDK_INT < 23
+                || checkSelfPermission("android.permission.READ_SMS") == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @JavascriptInterface
+    public void askSms() {
+        if (Build.VERSION.SDK_INT >= 23)
+            runOnUiThread(() -> requestPermissions(new String[]{"android.permission.READ_SMS"}, 6));
+    }
+
+    // تەنها لەناو مۆبایلەکەدا دەخوێنرێتەوە و بۆ هیچ شوێنێک نانێردرێت
+    @JavascriptInterface
+    public String sms() {
+        org.json.JSONArray all = new org.json.JSONArray();
+        if (!hasSms()) return all.toString();
+        try (android.database.Cursor c = getContentResolver().query(Uri.parse("content://sms"),
+                new String[]{"address", "body", "date", "type"}, null, null, "date DESC")) {
+            while (c != null && all.length() < 800 && c.moveToNext()) {
+                all.put(new JSONObject().put("a", c.getString(0) == null ? "" : c.getString(0))
+                        .put("b", c.getString(1) == null ? "" : c.getString(1))
+                        .put("d", c.getLong(2)).put("t", c.getInt(3)));
+            }
+        } catch (Exception e) { /* بێ مۆڵەت */ }
+        return all.toString();
     }
 
     @JavascriptInterface

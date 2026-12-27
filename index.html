@@ -43,7 +43,7 @@ h3{text-align:center;margin-bottom:16px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sheet);border-top:1px solid var(--line);padding:8px 0 10px;z-index:40}
 nav button{flex:1;border:0;background:none;color:var(--mut);font-size:12px}nav i{display:flex;justify-content:center;width:60px;margin:0 auto 3px;padding:4px;border-radius:20px}
 nav button.on{color:var(--ac);font-weight:700}nav button.on i{background:var(--card)}
-.fab{bottom:92px}.list{padding-bottom:180px}.page{display:none;padding:4px 16px 100px}
+.fab{bottom:92px}.list{padding-bottom:180px}.page{display:none;padding:16px 16px 110px}
 body[data-tab=call] #pcall,body[data-tab=msg] #pmsg{display:block}
 body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){display:none}
 .page input,.page textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--tx);padding:13px;font-size:16px;margin-bottom:8px;outline:0}
@@ -52,6 +52,50 @@ body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){displa
 .pad button{height:64px;border:0;border-radius:50%;background:var(--card);color:var(--tx);font-size:24px}
 .row{display:grid;grid-template-columns:repeat(3,72px);gap:26px;justify-content:center;margin:12px 0}.row button{height:64px;border:0;background:none;color:var(--mut);font-size:22px}
 .row .go{grid-column:2;border-radius:50%;background:#1fa855;color:#fff;display:flex;align-items:center;justify-content:center}.row .go+button{grid-column:3;grid-row:1}
+
+/* دیزاینی ٣.٠ */
+:root{--bg:#f4f6fb;--card:#fff;--tx:#0f1a2e;--mut:#6b7690;--ac:#1666f0;--sheet:#fff;--line:#eaeef6;--key:#fff;--sh:0 6px 20px rgba(20,45,100,.08);--hero:linear-gradient(140deg,#0b1f4d 0%,#1550c8 55%,#12a5a0 100%)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0e17;--card:#151b28;--tx:#eef2fb;--mut:#8b95ab;--ac:#6aa5ff;--sheet:#141a27;--line:#222a3b;--key:#171e2d;--sh:0 6px 20px rgba(0,0,0,.35)}}
+button{-webkit-tap-highlight-color:transparent;transition:transform .12s}button:active,.contact:active,.action:active{transform:scale(.95)}
+.header{background:var(--hero);color:#fff;padding:22px 20px 20px;border-radius:0 0 32px 32px;box-shadow:0 10px 28px rgba(21,80,200,.28)}
+.header h1{font-size:30px;font-weight:800}.count{color:#ffffffc0;margin:2px 0 14px}
+.gear{background:#ffffff26;color:#fff;border-radius:16px}
+#q{background:#ffffff24;color:#fff;border:1px solid #ffffff30;padding:14px 20px}#q::placeholder{color:#ffffffc0}
+.profile-card{margin:16px 16px 4px;background:var(--card);border-radius:22px;box-shadow:var(--sh)}
+.avatar,.s-avatar{background:linear-gradient(135deg,#1666f0,#12a5a0)}
+.letter{padding:18px 8px 8px;font-size:14px}
+.contact{background:var(--card);border:0;border-radius:20px;padding:11px 14px;margin-bottom:8px;box-shadow:var(--sh)}
+.contact b{flex:1;font-weight:600;font-size:16px}
+.c-avatar{width:46px;height:46px;border-radius:16px;font-size:18px}
+.qc{border:0;width:40px;height:40px;border-radius:50%;background:#1fbf6b1f;color:#15a95a;display:flex;align-items:center;justify-content:center;flex-shrink:0}.qc svg{width:19px;height:19px}
+.fab{background:var(--hero);border-radius:22px;box-shadow:0 10px 24px rgba(21,80,200,.4);bottom:104px}
+nav{left:14px;right:14px;bottom:12px;border:0;border-radius:28px;padding:9px 6px;background:var(--sheet);box-shadow:0 10px 32px rgba(15,35,80,.18)}
+nav button.on i{background:var(--hero);color:#fff;box-shadow:0 4px 12px rgba(21,80,200,.35)}
+#dial{background:none;border:0;font-size:36px;font-weight:300;letter-spacing:1px;min-height:64px;color:var(--tx)}
+.pad,.row{grid-template-columns:repeat(3,78px);column-gap:24px}.pad{row-gap:12px}
+.pad button{height:78px;background:var(--key);box-shadow:var(--sh);font-size:29px;font-weight:400;line-height:1.05}
+.pad button::after{content:attr(data-s);display:block;font-size:9px;letter-spacing:2px;color:var(--mut);height:11px}
+.row{margin:16px 0 20px}.row button{height:78px}
+.row .go{background:linear-gradient(135deg,#27d37f,#0e9f5c);box-shadow:0 10px 24px rgba(16,170,95,.45)}.row .go svg{width:30px;height:30px}
+.apps a{background:var(--card);box-shadow:var(--sh);border-radius:18px;color:var(--tx)}
+#rcall .contact b,#rmsg .contact b{text-align:start}
+.ri{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#1666f01a;color:var(--ac)}
+.page input:not(#dial),.page textarea{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:16px;resize:none}
+.btn{background:var(--hero);border-radius:18px;padding:16px;font-size:16px}.btn.gray{background:none}
+.sheet,.form-box{border-radius:32px 32px 0 0;box-shadow:0 -10px 40px #0004}
+.sheet::before,.form-box::before{content:'';display:block;width:44px;height:5px;border-radius:5px;background:var(--line);margin:-8px auto 16px}
+.overlay{background:rgba(8,14,30,.55);backdrop-filter:blur(4px)}.overlay.show>div{animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.quick .action{background:var(--bg);border-radius:18px}.menu button{background:var(--bg);border-radius:16px}
+.sms span{flex:1;min-width:0}.sms b,.sms small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}.sms small{color:var(--mut);font-size:13px;margin-top:2px}.sms time{color:var(--mut);font-size:11px}
+.sms .c-avatar{background:linear-gradient(135deg,#38b6ff,#1666f0)}
+#chat{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.bubble{max-width:82%;align-self:flex-start;background:var(--bg);padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.bubble.me{align-self:flex-end;background:var(--ac);color:#fff}.bubble time{display:block;font-size:10px;opacity:.6;margin-top:3px}
+img.c-avatar{object-fit:cover}
+#az{position:fixed;inset-inline-end:4px;top:235px;bottom:185px;width:26px;display:flex;flex-direction:column;justify-content:center;z-index:30;touch-action:none;user-select:none}
+#az span{flex:0 1 26px;min-height:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ac);background:var(--card)}
+#az span:first-child{border-radius:13px 13px 0 0}#az span:last-child{border-radius:0 0 13px 13px}
+#azBig{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:28px;background:var(--hero);color:#fff;font-size:44px;display:none;align-items:center;justify-content:center;z-index:60}
+body[data-tab=list] .list{padding-inline-end:38px}body:not([data-tab=list]) #az{display:none}
 </style>
 </head>
 <body>
@@ -70,7 +114,7 @@ body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){displa
 <div class="page" id="pcall">
   <input id="dial" type="tel" dir="ltr" oninput="dialApps.innerHTML = appLinks(this.value)">
   <div class="apps" id="dialApps"></div>
-  <div class="pad" dir="ltr"><button onclick="tap('1')">1</button><button onclick="tap('2')">2</button><button onclick="tap('3')">3</button><button onclick="tap('4')">4</button><button onclick="tap('5')">5</button><button onclick="tap('6')">6</button><button onclick="tap('7')">7</button><button onclick="tap('8')">8</button><button onclick="tap('9')">9</button><button onclick="tap('*')">*</button><button onclick="tap('0')">0</button><button onclick="tap('#')">#</button></div>
+  <div class="pad" dir="ltr"><button data-s="" onclick="tap('1')">1</button><button data-s="ABC" onclick="tap('2')">2</button><button data-s="DEF" onclick="tap('3')">3</button><button data-s="GHI" onclick="tap('4')">4</button><button data-s="JKL" onclick="tap('5')">5</button><button data-s="MNO" onclick="tap('6')">6</button><button data-s="PQRS" onclick="tap('7')">7</button><button data-s="TUV" onclick="tap('8')">8</button><button data-s="WXYZ" onclick="tap('9')">9</button><button data-s="" onclick="tap('*')">*</button><button data-s="+" onclick="tap('0')">0</button><button data-s="" onclick="tap('#')">#</button></div>
   <div class="row"><button class="go" onclick="dialCall()"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button><button onclick="dial.value = dial.value.slice(0,-1); dial.oninput()">⌫</button></div>
   <div id="rcall"></div>
 </div>
@@ -78,11 +122,14 @@ body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){displa
   <input id="mNum" type="tel" dir="auto" data-p="phone">
   <textarea id="mText" rows="4" data-p="write"></textarea>
   <button class="btn" onclick="sendMsg()" data-t="send"></button>
+  <div id="inbox"></div>
   <div id="rmsg"></div>
 </div>
 <nav><button data-tab="call" onclick="showTab('call')"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span data-t="tcall"></span></button><button data-tab="list" onclick="showTab('list')"><i><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 7M18 15c3 .5 4 3 4 6"/></svg></i><span data-t="tlist"></span></button><button data-tab="msg" onclick="showTab('msg')"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span data-t="tmsg"></span></button></nav>
 <div id="lookup"></div>
 <div class="list" id="list"></div>
+<div id="az"></div>
+<div id="azBig"></div>
 
 <button class="fab" onclick="openForm()" aria-label="زیادکردن"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 
@@ -128,6 +175,15 @@ body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){displa
   </div>
 </div>
 
+<div class="overlay" id="chatOverlay" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <h3 id="chatName" dir="auto"></h3>
+    <div id="chat"></div>
+    <button class="btn" id="reply" data-t="reply"></button>
+    <button class="btn gray" onclick="closeSheets()" data-t="close"></button>
+  </div>
+</div>
+
 <div class="overlay" id="setOverlay" onclick="if(event.target===this)closeSheets()">
   <div class="sheet">
     <h3 data-t="settings"></h3>
@@ -150,7 +206,12 @@ body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){displa
 <div class="toast" id="toast"></div>
 
 <script>
-const T = {"send": ["ناردن", "إرسال", "Send", "Gönder", "ارسال"], "write": ["نامەکەت بنووسە", "اكتب رسالتك", "Write your message", "Mesajınızı yazın", "پیام خود را بنویسید"], "norecent": ["هێشتا هیچ نییە", "لا شيء بعد", "Nothing yet", "Henüz yok", "هنوز چیزی نیست"], "tmsg": ["نامە", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "tlist": ["ناوەکان", "الأسماء", "Contacts", "Kişiler", "مخاطبین"], "tcall": ["پەیوەندی", "الاتصال", "Calls", "Arama", "تماس"], "noperm": ["مۆڵەتی کۆنتاکت بدە", "اسمح بالوصول إلى جهات الاتصال", "Allow contacts permission", "Kişiler iznini verin", "اجازه دسترسی به مخاطبین را بدهید"], "import": ["هێنانی ناوەکانی مۆبایل", "استيراد أسماء الهاتف", "Import phone contacts", "Telefon kişilerini aktar", "وارد کردن مخاطبین گوشی"], "none": ["هیچ شتێک هەڵنەبژێردراوە", "لم يتم تحديد شيء", "Nothing selected", "Seçim yok", "چیزی انتخاب نشده"], "badfile": ["فایلەکە دروست نییە", "الملف غير صالح", "Invalid file", "Geçersiz dosya", "فایل نامعتبر است"], "all": ["هەموو", "الكل", "All", "Tümü", "همه"], "share": ["شێرکردن", "مشاركة", "Share", "Paylaş", "اشتراک"], "select": ["هەڵبژاردن و شێرکردن", "تحديد ومشاركة", "Select and share", "Seç ve paylaş", "انتخاب و اشتراک"], "restore": ["گەڕاندنەوەی ناوەکان", "استعادة الأسماء", "Restore contacts", "Kişileri geri yükle", "بازیابی مخاطبین"], "backup": ["خەزنکردن لە Drive یان فایل", "حفظ في Drive أو ملف", "Back up to Drive or file", "Drive veya dosyaya yedekle", "پشتیبان در Drive یا فایل"], "shareapp": ["شێرکردنی ئەپ", "مشاركة التطبيق", "Share app", "Uygulamayı paylaş", "اشتراک برنامه"], "version": ["وەشانی ئەپ", "الإصدار", "Version", "Sürüm", "نسخه"], "contactme": ["پەیوەندیم پێوە بکە", "تواصل معي", "Contact me", "Bana ulaşın", "تماس با من"], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar", "تنظیمات"], "title": ["پەیوەند","پەیوەند","Peywend","Peywend","پەیوەند"], "count": ["کۆنتاکت", "جهة اتصال", "contacts", "kişi", "مخاطب"], "search": ["گەڕان بە ناو یان ژمارە", "ابحث بالاسم أو الرقم", "Search name or number", "İsim veya numara ara", "جستجوی نام یا شماره"], "me": ["زانیارییەکانم", "ملفي الشخصي", "My profile", "Profilim", "نمایه من"], "tap": ["بۆ گۆڕین کرتە بکە", "اضغط للتعديل", "Tap to edit", "Düzenlemek için dokunun", "برای ویرایش لمس کنید"], "empty": ["هیچ کۆنتاکتێک نییە", "لا توجد جهات اتصال", "No contacts", "Kişi yok", "مخاطبی نیست"], "call": ["تەلەفۆن", "اتصال", "Call", "Ara", "تماس"], "sms": ["نامە", "رسالة", "Message", "Mesaj", "پیام"], "mail": ["پۆستی ئەلیکترۆنی", "البريد", "Email", "E-posta", "ایمیل"], "wa": ["واتسئاپ", "واتساب", "WhatsApp", "WhatsApp", "واتساپ"], "tg": ["تێلێگرام", "تيليجرام", "Telegram", "Telegram", "تلگرام"], "vb": ["ڤایبەر", "فايبر", "Viber", "Viber", "وایبر"], "sg": ["سیگناڵ", "سيجنال", "Signal", "Signal", "سیگنال"], "hint": ["کرتە لە ئەپێک بکە بۆ بینینی ئەکاونتەکە", "اضغط على تطبيق لرؤية الحساب", "Tap an app to see the account", "Hesabı görmek için bir uygulamaya dokunun", "برای دیدن حساب روی برنامه بزنید"], "edit": ["گۆڕانکاری", "تعديل", "Edit", "Düzenle", "ویرایش"], "del": ["سڕینەوە", "حذف", "Delete", "Sil", "حذف"], "sure": ["دووبارە کرتە بکە بۆ سڕینەوە", "اضغط مرة أخرى للحذف", "Tap again to delete", "Silmek için tekrar dokunun", "برای حذف دوباره بزنید"], "new": ["کۆنتاکتی نوێ", "جهة اتصال جديدة", "New contact", "Yeni kişi", "مخاطب جدید"], "name": ["ناو", "الاسم", "Name", "Ad", "نام"], "phone": ["ژمارەی مۆبایل", "رقم الهاتف", "Phone number", "Telefon numarası", "شماره موبایل"], "save": ["خەزنکردن", "حفظ", "Save", "Kaydet", "ذخیره"], "close": ["داخستن", "إغلاق", "Close", "Kapat", "بستن"], "nonum": ["ژمارە نییە", "لا يوجد رقم", "No number", "Numara yok", "شماره‌ای نیست"], "nomail": ["پۆستی ئەلیکترۆنی نییە", "لا يوجد بريد", "No email", "E-posta yok", "ایمیلی نیست"], "needname": ["ناو یان ژمارە بنووسە", "اكتب اسمًا أو رقمًا", "Enter a name or number", "Ad veya numara girin", "نام یا شماره بنویسید"], "saved": ["خەزن کرا", "تم الحفظ", "Saved", "Kaydedildi", "ذخیره شد"], "deleted": ["سڕایەوە", "تم الحذف", "Deleted", "Silindi", "حذف شد"], "auto": ["ژمارە: بەپێی زمان", "الأرقام: حسب اللغة", "Numbers: auto", "Rakamlar: otomatik", "اعداد: خودکار"]};
+const T = {"inbox": ["نامەکان", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "showsms": ["پیشاندانی نامەکانم", "عرض رسائلي", "Show my messages", "Mesajlarımı göster", "نمایش پیام‌ها"], "reply": ["وەڵامدانەوە", "رد", "Reply", "Yanıtla", "پاسخ"], "send": ["ناردن", "إرسال", "Send", "Gönder", "ارسال"], "write": ["نامەکەت بنووسە", "اكتب رسالتك", "Write your message", "Mesajınızı yazın", "پیام خود را بنویسید"], "norecent": ["هێشتا هیچ نییە", "لا شيء بعد", "Nothing yet", "Henüz yok", "هنوز چیزی نیست"], "tmsg": ["نامە", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "tlist": ["ناوەکان", "الأسماء", "Contacts", "Kişiler", "مخاطبین"], "tcall": ["پەیوەندی", "الاتصال", "Calls", "Arama", "تماس"], "noperm": ["مۆڵەتی کۆنتاکت بدە", "اسمح بالوصول إلى جهات الاتصال", "Allow contacts permission", "Kişiler iznini verin", "اجازه دسترسی به مخاطبین را بدهید"], "import": ["هێنانی ناوەکانی مۆبایل", "استيراد أسماء الهاتف", "Import phone contacts", "Telefon kişilerini aktar", "وارد کردن مخاطبین گوشی"], "none": ["هیچ شتێک هەڵنەبژێردراوە", "لم يتم تحديد شيء", "Nothing selected", "Seçim yok", "چیزی انتخاب نشده"], "badfile": ["فایلەکە دروست نییە", "الملف غير صالح", "Invalid file", "Geçersiz dosya", "فایل نامعتبر است"], "all": ["هەموو", "الكل", "All", "Tümü", "همه"], "share": ["شێرکردن", "مشاركة", "Share", "Paylaş", "اشتراک"], "select": ["هەڵبژاردن و شێرکردن", "تحديد ومشاركة", "Select and share", "Seç ve paylaş", "انتخاب و اشتراک"], "restore": ["گەڕاندنەوەی ناوەکان", "استعادة الأسماء", "Restore contacts", "Kişileri geri yükle", "بازیابی مخاطبین"], "backup": ["خەزنکردن لە Drive یان فایل", "حفظ في Drive أو ملف", "Back up to Drive or file", "Drive veya dosyaya yedekle", "پشتیبان در Drive یا فایل"], "shareapp": ["شێرکردنی ئەپ", "مشاركة التطبيق", "Share app", "Uygulamayı paylaş", "اشتراک برنامه"], "version": ["وەشانی ئەپ", "الإصدار", "Version", "Sürüm", "نسخه"], "contactme": ["پەیوەندیم پێوە بکە", "تواصل معي", "Contact me", "Bana ulaşın", "تماس با من"], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar", "تنظیمات"], "title": ["پەیوەند","پەیوەند","Peywend","Peywend","پەیوەند"], "count": ["کۆنتاکت", "جهة اتصال", "contacts", "kişi", "مخاطب"], "search": ["گەڕان بە ناو یان ژمارە", "ابحث بالاسم أو الرقم", "Search name or number", "İsim veya numara ara", "جستجوی نام یا شماره"], "me": ["زانیارییەکانم", "ملفي الشخصي", "My profile", "Profilim", "نمایه من"], "tap": ["بۆ گۆڕین کرتە بکە", "اضغط للتعديل", "Tap to edit", "Düzenlemek için dokunun", "برای ویرایش لمس کنید"], "empty": ["هیچ کۆنتاکتێک نییە", "لا توجد جهات اتصال", "No contacts", "Kişi yok", "مخاطبی نیست"], "call": ["تەلەفۆن", "اتصال", "Call", "Ara", "تماس"], "sms": ["نامە", "رسالة", "Message", "Mesaj", "پیام"], "mail": ["پۆستی ئەلیکترۆنی", "البريد", "Email", "E-posta", "ایمیل"], "wa": ["واتسئاپ", "واتساب", "WhatsApp", "WhatsApp", "واتساپ"], "tg": ["تێلێگرام", "تيليجرام", "Telegram", "Telegram", "تلگرام"], "vb": ["ڤایبەر", "فايبر", "Viber", "Viber", "وایبر"], "sg": ["سیگناڵ", "سيجنال", "Signal", "Signal", "سیگنال"], "hint": ["کرتە لە ئەپێک بکە بۆ بینینی ئەکاونتەکە", "اضغط على تطبيق لرؤية الحساب", "Tap an app to see the account", "Hesabı görmek için bir uygulamaya dokunun", "برای دیدن حساب روی برنامه بزنید"], "edit": ["گۆڕانکاری", "تعديل", "Edit", "Düzenle", "ویرایش"], "del": ["سڕینەوە", "حذف", "Delete", "Sil", "حذف"], "sure": ["دووبارە کرتە بکە بۆ سڕینەوە", "اضغط مرة أخرى للحذف", "Tap again to delete", "Silmek için tekrar dokunun", "برای حذف دوباره بزنید"], "new": ["کۆنتاکتی نوێ", "جهة اتصال جديدة", "New contact", "Yeni kişi", "مخاطب جدید"], "name": ["ناو", "الاسم", "Name", "Ad", "نام"], "phone": ["ژمارەی مۆبایل", "رقم الهاتف", "Phone number", "Telefon numarası", "شماره موبایل"], "save": ["خەزنکردن", "حفظ", "Save", "Kaydet", "ذخیره"], "close": ["داخستن", "إغلاق", "Close", "Kapat", "بستن"], "nonum": ["ژمارە نییە", "لا يوجد رقم", "No number", "Numara yok", "شماره‌ای نیست"], "nomail": ["پۆستی ئەلیکترۆنی نییە", "لا يوجد بريد", "No email", "E-posta yok", "ایمیلی نیست"], "needname": ["ناو یان ژمارە بنووسە", "اكتب اسمًا أو رقمًا", "Enter a name or number", "Ad veya numara girin", "نام یا شماره بنویسید"], "saved": ["خەزن کرا", "تم الحفظ", "Saved", "Kaydedildi", "ذخیره شد"], "deleted": ["سڕایەوە", "تم الحذف", "Deleted", "Silindi", "حذف شد"], "auto": ["ژمارە: بەپێی زمان", "الأرقام: حسب اللغة", "Numbers: auto", "Rakamlar: otomatik", "اعداد: خودکار"]};
+let texts = [], photos = null;
+function photoOf(phone) {
+  if (!photos && window.Native && Native.photos && Native.hasContacts()) photos = new Map(JSON.parse(Native.photos()).map(([n, u]) => [intl(n), u]));
+  return photos && phone ? photos.get(intl(phone)) : null;
+}
 const LANGS = ['ku','ar','en','tr','fa'];
 let lang = localStorage.getItem('lang') || 'ku', numMode = localStorage.getItem('numMode') || 'auto';
 const tr = k => T[k][LANGS.indexOf(lang)];
@@ -162,14 +223,15 @@ function applyLang() {
   document.title = tr('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = tr(e.dataset.t));
   document.querySelectorAll('[data-p]').forEach(e => e.placeholder = tr(e.dataset.p));
-  document.getElementById('ver').textContent = ku('2.1');
+  document.getElementById('ver').textContent = ku('3.0');
   render();
   renderRecent();
+  renderInbox();
 }
 let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
 let profile = JSON.parse(localStorage.getItem('profile') || '{"name":"پرۆفایلی من","phone":"","email":""}');
 let currentIdx = null, editIdx = null;
-const colors = ['#6C4DF6','#2196F3','#25D366','#FF9800','#E91E63','#3F51B5','#009688'];
+const colors = [['#8a75ff','#5137d8'],['#38b6ff','#1666f0'],['#2fd58a','#0e9f7a'],['#ffb347','#f07b16'],['#ff6f91','#d92f6a'],['#7c8cff','#3346b5'],['#2ec9c0','#0a7f86']].map(c => `linear-gradient(135deg,${c[0]},${c[1]})`);
 
 function save() {
   localStorage.setItem('contacts', JSON.stringify(contacts));
@@ -201,17 +263,32 @@ function render() {
   const items = contacts.map((c, i) => ({c, i}))
     .filter(({c}) => c.name.toLowerCase().includes(term) || (num && intl(c.phone).includes(num)))
     .sort((x, y) => group(x.c) - group(y.c) || label(x.c).localeCompare(label(y.c), 'ckb'));
-  if (!items.length) { list.innerHTML = `<div class="empty">${tr('empty')}</div>`; return; }
+  if (!items.length) { list.innerHTML = `<div class="empty">${tr('empty')}</div>`; az.innerHTML = ''; return; }
   let last = '';
   list.innerHTML = items.map(({c, i}) => {
     const l = group(c) < 2 ? c.name.match(/\p{L}/u)[0].toUpperCase() : '#';
     const head = l !== last ? `<div class="letter">${esc(l)}</div>` : '';
     last = l;
     return head + `<div class="contact${sel && sel.has(i) ? ' on' : ''}" onclick="showActions(${i})">
-      <div class="c-avatar" style="background:${colors[i % colors.length]}">${esc(l)}</div>
-      <b dir="auto">${esc(label(c))}</b></div>`;
+      ${photoOf(c.phone) ? `<img class="c-avatar" alt="" src="${photoOf(c.phone)}">` : `<div class="c-avatar" style="background:${colors[i % colors.length]}">${esc(l)}</div>`}
+      <b dir="auto">${esc(label(c))}</b>${!sel && c.phone ? `<button class="qc" aria-label="call" onclick="event.stopPropagation(); quickCall(${i})"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>` : ''}</div>`;
   }).join('');
+  az.innerHTML = [...list.querySelectorAll('.letter')].map(e => `<span>${e.textContent}</span>`).join('');
 }
+
+// پێڕستی خێرای پیتەکان: کرتە یان ڕاکێشانی پەنجە
+function azGo(e) {
+  e.preventDefault();
+  const s = [...az.children], r = az.getBoundingClientRect();
+  if (!s.length) return;
+  const i = Math.max(0, Math.min(s.length - 1, Math.floor((e.clientY - r.top) / r.height * s.length)));
+  const head = list.querySelectorAll('.letter')[i];
+  window.scrollTo(0, head.getBoundingClientRect().top + scrollY - document.querySelector('.header').offsetHeight);
+  azBig.textContent = s[i].textContent; azBig.style.display = 'flex';
+}
+document.getElementById('az').addEventListener('pointerdown', e => { az.setPointerCapture(e.pointerId); azGo(e); });
+document.getElementById('az').addEventListener('pointermove', e => { if (az.hasPointerCapture(e.pointerId)) azGo(e); });
+for (const ev of ['pointerup', 'pointercancel']) document.getElementById('az').addEventListener(ev, () => azBig.style.display = 'none');
 
 function esc(t) {
   return t.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -348,7 +425,7 @@ function renderRecent() {
     const items = recent.filter(r => r.type === type).slice(0, 20);
     document.getElementById('r' + type).innerHTML = items.map(r => {
       const c = contacts.find(x => x.phone && intl(x.phone) === intl(r.phone));
-      return `<div class="contact" data-n="${esc(r.phone)}" onclick="pick('${type}', this.dataset.n)"><b dir="auto">${esc(c && c.name ? c.name : ku(r.phone))}</b></div>`;
+      return `<div class="contact" data-n="${esc(r.phone)}" onclick="pick('${type}', this.dataset.n)"><i class="ri"><svg viewBox="0 0 24 24">${type === 'call' ? '<path d="M7 17 17 7M9 7h8v8"/>' : '<path d="M4 5h16v11H9l-5 4z"/>'}</svg></i><b dir="auto">${esc(c && c.name ? c.name : ku(r.phone))}</b></div>`;
     }).join('') || `<div class="empty">${tr('norecent')}</div>`;
   }
 }
@@ -359,15 +436,46 @@ function pick(type, n) {
 function showTab(t) {
   stopSelect();
   document.body.dataset.tab = t;
+  if (t === 'msg') renderInbox();
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   renderRecent();
 }
 function tap(k) { dial.value += k; dial.oninput(); }
+function quickCall(i) {
+  const p = contacts[i].phone;
+  addRecent('call', p);
+  phoneCall(p);
+}
 function dialCall() {
   const n = digits(dial.value).trim();
   if (!n) return toast(tr('nonum'));
   addRecent('call', n);
   phoneCall(n);
+}
+const who = n => { const c = contacts.find(x => x.phone && intl(x.phone) === intl(n)); return c && c.name ? c.name : n; };
+const when = d => { const t = new Date(d), p = x => String(x).padStart(2, '0');
+  return ku(t.toDateString() === new Date().toDateString() ? p(t.getHours()) + ':' + p(t.getMinutes()) : p(t.getDate()) + '/' + p(t.getMonth() + 1)); };
+function renderInbox() {
+  const box = document.getElementById('inbox');
+  if (!window.Native || !Native.hasSms) return;
+  if (!Native.hasSms()) { box.innerHTML = `<button class="btn" onclick="Native.askSms()">${tr('showsms')}</button>`; return; }
+  texts = JSON.parse(Native.sms());
+  const seen = new Map();
+  for (const m of texts) { const k = intl(m.a) || m.a; if (!seen.has(k)) seen.set(k, m); }
+  box.innerHTML = `<div class="letter">${tr('inbox')}</div>` + ([...seen.values()].map(m => {
+    const name = who(m.a);
+    return `<div class="contact sms" data-n="${esc(m.a)}" onclick="openChat(this.dataset.n)"><div class="c-avatar">${esc((name.match(/\p{L}/u) || ['#'])[0].toUpperCase())}</div>
+      <span><b dir="auto">${esc(/\p{L}/u.test(name) ? name : ku(name))}</b><small dir="auto">${esc(m.b)}</small></span><time>${when(m.d)}</time></div>`;
+  }).join('') || `<div class="empty">${tr('norecent')}</div>`);
+}
+function openChat(a) {
+  const k = intl(a) || a;
+  chatName.textContent = who(a);
+  chat.innerHTML = texts.filter(m => (intl(m.a) || m.a) === k).slice(0, 100).reverse()
+    .map(m => `<div class="bubble${m.t === 1 ? '' : ' me'}" dir="auto">${esc(m.b)}<time>${when(m.d)}</time></div>`).join('');
+  reply.onclick = () => location.href = 'sms:' + a;
+  chatOverlay.classList.add('show');
+  chat.parentElement.scrollTop = chat.parentElement.scrollHeight;
 }
 function sendMsg() {
   const n = digits(mNum.value).replace(/[^\d+]/g, '');
