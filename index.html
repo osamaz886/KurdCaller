@@ -162,7 +162,7 @@ function applyLang() {
   document.title = tr('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = tr(e.dataset.t));
   document.querySelectorAll('[data-p]').forEach(e => e.placeholder = tr(e.dataset.p));
-  document.getElementById('ver').textContent = ku('2.0');
+  document.getElementById('ver').textContent = ku('2.1');
   render();
   renderRecent();
 }
@@ -312,6 +312,7 @@ let importing = false;
 async function importPhone(manual) {
   const C = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts;
   if (!C || importing) return;
+  if (!manual && window.Native && !Native.hasContacts()) return;
   importing = true;
   try {
     const perm = await C.requestPermissions();
@@ -366,7 +367,6 @@ function dialCall() {
   const n = digits(dial.value).trim();
   if (!n) return toast(tr('nonum'));
   addRecent('call', n);
-  addRecent('call', contacts[currentIdx].phone);
   phoneCall(n);
 }
 function sendMsg() {

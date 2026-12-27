@@ -18,7 +18,32 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(b);
         getBridge().getWebView().addJavascriptInterface(this, "Native");
         pending = number(getIntent());
+        askPermissions();
+    }
+
+    private void askPermissions() {
+        if (Build.VERSION.SDK_INT < 23) return;
+        java.util.ArrayList<String> need = new java.util.ArrayList<>();
+        java.util.ArrayList<String> all = new java.util.ArrayList<>(java.util.Arrays.asList(
+                "android.permission.READ_CONTACTS", "android.permission.WRITE_CONTACTS", "android.permission.CALL_PHONE"));
+        if (Build.VERSION.SDK_INT >= 33) all.add("android.permission.POST_NOTIFICATIONS");
+        for (String p : all) if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
+        if (need.isEmpty()) askRole();
+        else requestPermissions(need.toArray(new String[0]), 5);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(code, perms, results);
+        if (code != 5) return;
+        if (hasContacts()) getBridge().getWebView().evaluateJavascript("importPhone(false)", null);
         askRole();
+    }
+
+    @JavascriptInterface
+    public boolean hasContacts() {
+        return Build.VERSION.SDK_INT < 23
+                || checkSelfPermission("android.permission.READ_CONTACTS") == PackageManager.PERMISSION_GRANTED;
     }
 
     @Override

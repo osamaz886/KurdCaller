@@ -13,6 +13,7 @@ public class CallActivity extends Activity {
     private final Handler timer = new Handler(Looper.getMainLooper());
     private final Runnable hide = () -> moveTaskToBack(true);
     private Button mute, speaker, answer, end;
+    private boolean asking;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -92,15 +93,32 @@ public class CallActivity extends Activity {
         date.setText(CallService.dates.get(c));
         int s = c.getState();
         if (s != last) { last = s; restartTimer(); }
+        if (s == Call.STATE_SELECT_PHONE_ACCOUNT) chooseSim(c);
         answer.setVisibility(s == Call.STATE_RINGING ? View.VISIBLE : View.GONE);
         CallAudioState a = audio();
         mute.setAlpha(a != null && a.isMuted() ? 1f : 0.6f);
         speaker.setAlpha(a != null && a.getRoute() == CallAudioState.ROUTE_SPEAKER ? 1f : 0.6f);
     }
 
+    // ئەگەر سیمی بنەڕەتی دیاری نەکرابێت
+    private void chooseSim(Call c) {
+        if (asking || Build.VERSION.SDK_INT < 23) return;
+        Bundle extras = c.getDetails().getIntentExtras();
+        java.util.ArrayList<PhoneAccountHandle> sims = extras == null ? null : extras.getParcelableArrayList(Call.AVAILABLE_PHONE_ACCOUNTS);
+        if (sims == null || sims.isEmpty()) return;
+        asking = true;
+        String[] names = new String[sims.size()];
+        for (int i = 0; i < names.length; i++) names[i] = "سیم " + (i + 1);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("بە کام سیم؟")
+                .setItems(names, (d, i) -> { asking = false; c.phoneAccountSelected(sims.get(i), false); })
+                .setOnCancelListener(d -> { asking = false; c.disconnect(); })
+                .show();
+    }
+
     private void restartTimer() {
         timer.removeCallbacks(hide);
-        if (last != Call.STATE_RINGING) timer.postDelayed(hide, 10000);
+        if (last != Call.STATE_RINGING && last != Call.STATE_SELECT_PHONE_ACCOUNT) timer.postDelayed(hide, 10000);
     }
 
     @Override public void onUserInteraction() { if (last != -1) restartTimer(); }
