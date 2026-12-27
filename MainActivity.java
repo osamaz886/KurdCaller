@@ -35,9 +35,38 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
+        if (code == 6) getBridge().getWebView().evaluateJavascript("renderInbox()", null);
         if (code != 5) return;
         if (hasContacts()) getBridge().getWebView().evaluateJavascript("importPhone(false)", null);
         askRole();
+    }
+
+    @JavascriptInterface
+    public boolean hasSms() {
+        return Build.VERSION.SDK_INT < 23
+                || checkSelfPermission("android.permission.READ_SMS") == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @JavascriptInterface
+    public void askSms() {
+        if (Build.VERSION.SDK_INT >= 23)
+            runOnUiThread(() -> requestPermissions(new String[]{"android.permission.READ_SMS"}, 6));
+    }
+
+    // تەنها لەناو مۆبایلەکەدا دەخوێنرێتەوە و بۆ هیچ شوێنێک نانێردرێت
+    @JavascriptInterface
+    public String sms() {
+        org.json.JSONArray all = new org.json.JSONArray();
+        if (!hasSms()) return all.toString();
+        try (android.database.Cursor c = getContentResolver().query(Uri.parse("content://sms"),
+                new String[]{"address", "body", "date", "type"}, null, null, "date DESC")) {
+            while (c != null && all.length() < 800 && c.moveToNext()) {
+                all.put(new JSONObject().put("a", c.getString(0) == null ? "" : c.getString(0))
+                        .put("b", c.getString(1) == null ? "" : c.getString(1))
+                        .put("d", c.getLong(2)).put("t", c.getInt(3)));
+            }
+        } catch (Exception e) { /* بێ مۆڵەت */ }
+        return all.toString();
     }
 
     @JavascriptInterface
