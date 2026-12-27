@@ -44,7 +44,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sheet);
 nav button{flex:1;border:0;background:none;color:var(--mut);font-size:12px}nav i{display:flex;justify-content:center;width:60px;margin:0 auto 3px;padding:4px;border-radius:20px}
 nav button.on{color:var(--ac);font-weight:700}nav button.on i{background:var(--card)}
 .fab{bottom:92px}.list{padding-bottom:180px}.page{display:none;padding:16px 16px 110px}
-body[data-tab=call] #pcall,body[data-tab=msg] #pmsg{display:block}
+body[data-tab=call][data-view=log] #plog,body[data-tab=msg] #pmsg{display:block}
 body:not([data-tab=list]) :is(#q,#count,.profile-card,#lookup,#list,.fab){display:none}
 .page input,.page textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--tx);padding:13px;font-size:16px;margin-bottom:8px;outline:0}
 #dial{border:0;text-align:center;font-size:30px}
@@ -96,11 +96,100 @@ img.c-avatar{object-fit:cover}
 #az span:first-child{border-radius:13px 13px 0 0}#az span:last-child{border-radius:0 0 13px 13px}
 #azBig{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:28px;background:var(--hero);color:#fff;font-size:44px;display:none;align-items:center;justify-content:center;z-index:60}
 body[data-tab=list] .list{padding-inline-end:38px}body:not([data-tab=list]) #az{display:none}
+
+/* دیزاینی ٤.٠ */
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0e17;--card:#151b28;--tx:#eef2fb;--mut:#8b95ab;--ac:#6aa5ff;--sheet:#141a27;--line:#222a3b;--key:#171e2d;--sh:0 6px 20px rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fb;--card:#fff;--tx:#0f1a2e;--mut:#6b7690;--ac:#1666f0;--sheet:#fff;--line:#eaeef6;--key:#fff;--sh:0 6px 20px rgba(20,45,100,.08)}
+/* شاشەی ژمارە لێدان: هەمووی لە یەک شاشەدا */
+body[data-tab=call][data-view=pad]{overflow:hidden}
+body[data-tab=call] .header{padding:12px 20px;border-radius:0 0 26px 26px}
+body[data-tab=call] .header h1{font-size:24px}
+body[data-tab=call][data-view=pad] #pcall{display:flex;flex-direction:column;justify-content:flex-start;height:calc(100vh - 72px);height:calc(100dvh - 72px);padding:6px 16px 98px;overflow:auto;--k:clamp(46px,calc((100vh - 364px)/5),76px);--k:clamp(46px,calc((100dvh - 364px)/5),76px)}
+#pcall>*{flex-shrink:0}
+.display{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:68px}
+#pcall #dial{width:100%;margin:0;padding:0;min-height:0;height:46px;font-size:36px}
+#dname{height:20px;border:0;background:none;color:var(--ac);font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip{height:64px;margin-bottom:10px}
+#pcall:not(.typing) #dialApps,#pcall.typing #rcall{display:none}
+#dialApps{margin:0;flex-wrap:nowrap}
+#dialApps a{min-width:0;padding:6px 2px;font-size:11px;border-radius:18px;background:var(--card)}
+#dialApps a i{width:32px;height:32px;margin:0 auto 3px;border-radius:12px;box-shadow:none}
+#dialApps svg{width:18px;height:18px}
+#rcall{display:flex;gap:8px;overflow-x:auto;height:100%;align-items:center;scrollbar-width:none}
+#rcall::-webkit-scrollbar{display:none}
+#rcall .contact{flex:0 0 auto;max-width:190px;margin:0;gap:8px;padding:6px 8px;padding-inline-end:14px;border-radius:30px}
+#rcall .contact b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcall .ri{width:32px;height:32px;border-radius:50%;flex-shrink:0}
+#rcall .empty{width:100%;padding:0;font-size:13px}
+#pcall .pad,#pcall .row{grid-template-columns:repeat(3,var(--k));column-gap:30px}
+#pcall .pad{row-gap:10px}
+#pcall .pad button{height:var(--k);font-size:calc(var(--k)*.37);user-select:none}
+#pcall .row{margin:12px 0 0}
+#pcall .row button{height:var(--k);display:flex;align-items:center;justify-content:center;user-select:none}
+/* ڕێکخستن */
+#setOverlay .sheet{height:92vh;height:92dvh;padding:0 16px 28px;background:var(--bg)}
+#setOverlay .sheet::before{display:none}
+.shead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;background:var(--bg);margin:0 -16px;padding:16px 20px 12px}
+.shead h3{margin:0;font-size:22px}
+.x{width:38px;height:38px;border:0;border-radius:50%;background:var(--card);color:var(--mut);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.gcard{background:var(--hero);color:#fff;border-radius:26px;padding:18px;box-shadow:0 12px 28px rgba(21,80,200,.3)}
+.gtop{display:flex;align-items:center;gap:14px}
+.glogo{width:50px;height:50px;flex-shrink:0;border-radius:18px;background:#fff;color:#4285f4;display:flex;align-items:center;justify-content:center;font:800 26px system-ui}
+.gtop div{flex:1;min-width:0}.gtop b{display:block;font-size:16px}.gtop small{display:block;opacity:.8;font-size:12px;overflow-wrap:anywhere}
+.gbtns{display:flex;gap:8px;margin-top:14px}
+.gbtns button{flex:1;border:0;border-radius:16px;padding:12px;font-size:14px;font-weight:700;background:#fff;color:#0b1f4d}
+.gbtns .ghost{flex:0 0 auto;background:#ffffff26;color:#fff}
+.gcard:not(.on) .only-on,.gcard.on .only-off{display:none}
+.gcard.busy button{opacity:.5;pointer-events:none}
+.sec{color:var(--mut);font-size:12px;font-weight:700;margin:20px 10px 8px}
+.group{background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:none;color:var(--tx);font-size:14px;text-align:start;text-decoration:none;cursor:pointer}
+.it+.it{border-top:1px solid var(--line)}
+.it>i{width:38px;height:38px;flex-shrink:0;border-radius:13px;display:flex;align-items:center;justify-content:center;color:var(--c);background:var(--c);position:relative}
+.it>i svg{stroke:#fff;width:20px;height:20px}
+.it>span{flex:1;min-width:0}.it>span small{display:block;color:var(--mut);font-size:12px}
+.it>.chev{width:16px;height:16px;color:var(--mut)}[dir=rtl] .chev{transform:scaleX(-1)}
+.it select{border:0;border-radius:12px;background:var(--bg);color:var(--tx);padding:8px 10px;font-size:13px;max-width:52%}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:7px 10px;border-radius:11px;font-size:12px}
+.seg button.on{background:var(--card);color:var(--ac);font-weight:700;box-shadow:var(--sh)}
+/* دوو بەشی پەیوەندی */
+#views{display:none;background:#ffffff1f;border-radius:16px;padding:4px}
+body[data-tab=call] #views{display:flex}body[data-tab=call] .header h1{display:none}
+#views button{border:0;background:none;color:#ffffffd0;border-radius:12px;padding:8px 20px;font-size:14px;font-weight:700}
+#views button.on{background:#fff;color:#0b1f4d}
+#plog{padding:0 14px 110px}
+.filters{position:sticky;top:68px;z-index:4;display:flex;gap:8px;overflow-x:auto;background:var(--bg);margin:0 -14px;padding:12px 14px 8px;scrollbar-width:none}
+.filters button{flex:1 0 auto;border:0;border-radius:30px;padding:9px 14px;font-size:13px;background:var(--card);color:var(--mut);box-shadow:var(--sh)}
+.filters button.on{background:var(--ac);color:#fff;font-weight:700}
+.day{color:var(--mut);font-size:12px;font-weight:700;padding:12px 8px 6px}
+.log{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.log .c-avatar{background:linear-gradient(135deg,#38b6ff,#1666f0)}
+.log>span{flex:1;min-width:0;text-align:start}
+.log b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);white-space:nowrap}
+.log small em{font-style:normal;font-weight:700;color:var(--k)}.log small svg{width:15px;height:15px;color:var(--k);stroke-width:2.4}
+.log time{font-size:12px;color:var(--mut)}
+.log.miss b{color:#e5484d}
+/* هەڵبژاردن و ئاواز */
+.picker{display:none;justify-content:flex-end;padding:10px 16px 0}body[data-tab=list] .picker{display:flex}
+.picker button{display:flex;align-items:center;gap:6px;border:0;border-radius:30px;padding:9px 16px;background:var(--card);color:var(--ac);box-shadow:var(--sh);font-size:13px;font-weight:700}.picker svg{width:18px;height:18px}
+.contact{user-select:none;-webkit-touch-callout:none}
+body.selecting :is(nav,.fab){display:none}
+#bar{bottom:12px;left:12px;right:12px;gap:6px;padding:10px;border:0;border-radius:26px;box-shadow:0 10px 32px rgba(15,35,80,.25)}
+#bar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:18px;background:var(--bg);color:var(--tx);font-size:12px}
+#bar button.main{background:var(--hero);color:#fff}#bar svg{width:20px;height:20px}
+.two{display:flex;gap:8px}.two .action{flex:1;justify-content:center;background:var(--bg)}
+.tone{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:18px;padding:9px 12px;margin-bottom:7px}
+.tone b{flex:1;font-size:14px;text-align:start}
+.tone button{border:0;border-radius:14px;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ac);font-weight:700;padding:0 12px}
+.tone.on{box-shadow:inset 0 0 0 2px var(--ac)}.tone.on .set{background:var(--ac);color:#fff}
+#bar em{font-style:normal}
 </style>
 </head>
 <body>
 
-<div class="header"><div class="top"><h1 data-t="title"></h1><button class="gear" onclick="setOverlay.classList.add('show')" aria-label="⚙"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div><div class="count" id="count"></div><input id="q" type="search" data-p="search" oninput="render()"></div>
+<div class="header"><div class="top"><h1 data-t="title"></h1><div id="views"><button data-v="log" onclick="setView('log')" data-t="hist"></button><button data-v="pad" onclick="setView('pad')" data-t="keys"></button></div><button class="gear" onclick="setOverlay.classList.add('show')" aria-label="⚙"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div><div class="count" id="count"></div><input id="q" type="search" data-p="search" oninput="render()"></div>
 
 <div class="profile-card" onclick="openProfile()">
   <div class="avatar" id="pAvatar">👤</div>
@@ -111,12 +200,12 @@ body[data-tab=list] .list{padding-inline-end:38px}body:not([data-tab=list]) #az{
   <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
 </div>
 
+<div class="page" id="plog"><div class="filters" id="filters"></div><div id="logList"></div></div>
 <div class="page" id="pcall">
-  <input id="dial" type="tel" dir="ltr" oninput="dialApps.innerHTML = appLinks(this.value)">
-  <div class="apps" id="dialApps"></div>
+  <div class="display"><input id="dial" type="tel" dir="ltr" inputmode="none" oninput="dialChanged()"><button id="dname" dir="auto" onclick="useMatch()"></button></div>
+  <div class="strip"><div id="rcall"></div><div class="apps" id="dialApps"></div></div>
   <div class="pad" dir="ltr"><button data-s="" onclick="tap('1')">1</button><button data-s="ABC" onclick="tap('2')">2</button><button data-s="DEF" onclick="tap('3')">3</button><button data-s="GHI" onclick="tap('4')">4</button><button data-s="JKL" onclick="tap('5')">5</button><button data-s="MNO" onclick="tap('6')">6</button><button data-s="PQRS" onclick="tap('7')">7</button><button data-s="TUV" onclick="tap('8')">8</button><button data-s="WXYZ" onclick="tap('9')">9</button><button data-s="" onclick="tap('*')">*</button><button data-s="+" onclick="tap('0')">0</button><button data-s="" onclick="tap('#')">#</button></div>
-  <div class="row"><button class="go" onclick="dialCall()"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button><button onclick="dial.value = dial.value.slice(0,-1); dial.oninput()">⌫</button></div>
-  <div id="rcall"></div>
+  <div class="row"><button class="go" onclick="dialCall()"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button><button id="bksp" aria-label="⌫"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M21 5H9l-6 7 6 7h12zM18 9l-6 6M12 9l6 6"/></svg></button></div>
 </div>
 <div class="page" id="pmsg">
   <input id="mNum" type="tel" dir="auto" data-p="phone">
@@ -127,6 +216,7 @@ body[data-tab=list] .list{padding-inline-end:38px}body:not([data-tab=list]) #az{
 </div>
 <nav><button data-tab="call" onclick="showTab('call')"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span data-t="tcall"></span></button><button data-tab="list" onclick="showTab('list')"><i><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 7M18 15c3 .5 4 3 4 6"/></svg></i><span data-t="tlist"></span></button><button data-tab="msg" onclick="showTab('msg')"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span data-t="tmsg"></span></button></nav>
 <div id="lookup"></div>
+<div class="picker"><button onclick="startSelect()"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-t="pick"></span></button></div>
 <div class="list" id="list"></div>
 <div id="az"></div>
 <div id="azBig"></div>
@@ -140,6 +230,7 @@ body[data-tab=list] .list{padding-inline-end:38px}body:not([data-tab=list]) #az{
     <h3 id="aName"></h3>
     <div class="quick"><div class="action" onclick="doCall()"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-t="call"></span></div><div class="action" onclick="doSms()"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="sms"></span></div><div class="action" onclick="doWhats()"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.5A8.5 8.5 0 1 1 8 19.6zM9 9c0 3 3 6 6 6"/></svg><span data-t="wa"></span></div><div class="action" onclick="doMail()"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span data-t="mail"></span></div></div>
 <div class="apps" id="aApps"></div>
+<div class="two"><div class="action" onclick="copyText(lines([contacts[currentIdx]])); closeSheets()"><svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span data-t="copy"></span></div><div class="action" onclick="shareCards([contacts[currentIdx]])"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v6h16v-6"/></svg><span data-t="share"></span></div></div>
 <div class="action" onclick="doEdit()"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="edit"></span></div>
 <div class="action del" onclick="doDelete()"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-t="del"></span></div>
   </div>
@@ -186,27 +277,53 @@ body[data-tab=list] .list{padding-inline-end:38px}body:not([data-tab=list]) #az{
 
 <div class="overlay" id="setOverlay" onclick="if(event.target===this)closeSheets()">
   <div class="sheet">
-    <h3 data-t="settings"></h3>
-    <div class="sel"><select id="fLang" onchange="applyLang()"><option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option><option value="fa">فارسی</option></select><select id="fNum" onchange="applyLang()"><option value="auto" data-t="auto"></option><option value="en">123</option><option value="ar">١٢٣</option><option value="fa">۱۲۳</option></select></div>
-    <div class="menu">
-      <button onclick="closeSheets(); importPhone(true)" data-t="import"></button>
-      <button onclick="shareApp()" data-t="shareapp"></button>
-      <button onclick="backup()" data-t="backup"></button>
-      <button onclick="fileIn.click()" data-t="restore"></button>
-      <button onclick="startSelect()" data-t="select"></button>
+    <div class="shead"><h3 data-t="settings"></h3><button class="x" onclick="closeSheets()" aria-label="✕"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="gcard" id="gcard">
+      <div class="gtop"><span class="glogo">G</span><div><b data-t="gtitle"></b><small id="gmail" dir="auto"></small><small id="gtime"></small></div></div>
+      <div class="gbtns"><button class="only-off" onclick="gSync(true)" data-t="gsignin"></button><button class="only-on" onclick="gSync(true)" data-t="gnow"></button><button class="only-on ghost" onclick="gSignOut()" data-t="gout"></button></div>
+    </div>
+    <div class="sec" data-t="general"></div>
+    <div class="group">
+      <button class="it" onclick="closeSheets(); openProfile()"><i style="--c:#6c5ce7"><svg viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i><span><b data-t="me"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <label class="it"><i style="--c:#1666f0"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><span><b data-t="language"></b></span><select id="fLang" onchange="applyLang()"><option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option><option value="fa">فارسی</option></select></label>
+      <label class="it"><i style="--c:#0e9f8a"><svg viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></i><span><b data-t="numbers"></b></span><select id="fNum" onchange="applyLang()"><option value="auto" data-t="auto"></option><option value="en">123</option><option value="ar">١٢٣</option><option value="fa">۱۲۳</option></select></label>
+      <div class="it"><i style="--c:#34405e"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></i><span><b data-t="theme"></b></span><div class="seg" id="seg"><button data-v="auto" onclick="setTheme('auto')" data-t="tauto"></button><button data-v="light" onclick="setTheme('light')" data-t="tlight"></button><button data-v="dark" onclick="setTheme('dark')" data-t="tdark"></button></div></div>
+    </div>
+    <div class="sec" data-t="ringtone"></div>
+    <div class="group"><button class="it" onclick="openTones()"><i style="--c:#d9468f"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></i><span><b data-t="ringtone"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="sec" data-t="tlist"></div>
+    <div class="group">
+      <button class="it" onclick="closeSheets(); importPhone(true)"><i style="--c:#1fa855"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></i><span><b data-t="import"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="it" onclick="startSelect()"><i style="--c:#e8890c"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></i><span><b data-t="select"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="sec" data-t="files"></div>
+    <div class="group">
+      <button class="it" onclick="backup()"><i style="--c:#2a8fd6"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v6h16v-6"/></svg></i><span><b data-t="backup"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="it" onclick="fileIn.click()"><i style="--c:#7360f2"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M5 10a8 8 0 1 1-1 5"/></svg></i><span><b data-t="restore"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <input id="fileIn" type="file" hidden onchange="restore(this)">
     </div>
-    <a class="tg" href="https://t.me/osamanzeermustafa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7zM10 13.5 21 3"/></svg></i><span><b data-t="contactme"></b><small dir="ltr">t.me/osamanzeermustafa</small></span></a>
+    <div class="sec" data-t="about"></div>
+    <div class="group">
+      <button class="it" onclick="shareApp()"><i style="--c:#d92f6a"><svg viewBox="0 0 24 24"><path d="M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 11l8-5M8 13l8 5"/></svg></i><span><b data-t="shareapp"></b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <a class="it" href="https://t.me/osamanzeermustafa" target="_blank" rel="noopener"><i style="--c:#2a8fd6"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7zM10 13.5 21 3"/></svg></i><span><b data-t="contactme"></b><small><bdi dir="ltr">t.me/osamanzeermustafa</bdi></small></span></a>
+    </div>
     <div class="ver"><span data-t="version"></span> <span id="ver"></span></div>
+  </div>
+</div>
+
+<div class="overlay" id="toneOverlay" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <h3 data-t="ringtone"></h3>
+    <div id="toneList"></div>
     <button class="btn gray" onclick="closeSheets()" data-t="close"></button>
   </div>
 </div>
 
-<div id="bar"><button onclick="selectAll()" data-t="all"></button><button onclick="shareSel()"><span data-t="share"></span> <b id="nSel"></b></button><button onclick="stopSelect()" data-t="close"></button></div>
+<div id="bar"><button onclick="selectAll()"><svg viewBox="0 0 24 24"><path d="M3 12l4 4 8-9M12 15l1 1 8-9"/></svg><span><em data-t="all"></em></span></button><button onclick="copySel()"><svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span><em data-t="copy"></em></span></button><button class="main" onclick="shareSel()"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v6h16v-6"/></svg><span><em data-t="share"></em> <b id="nSel"></b></span></button><button onclick="stopSelect()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span><em data-t="close"></em></span></button></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const T = {"inbox": ["نامەکان", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "showsms": ["پیشاندانی نامەکانم", "عرض رسائلي", "Show my messages", "Mesajlarımı göster", "نمایش پیام‌ها"], "reply": ["وەڵامدانەوە", "رد", "Reply", "Yanıtla", "پاسخ"], "send": ["ناردن", "إرسال", "Send", "Gönder", "ارسال"], "write": ["نامەکەت بنووسە", "اكتب رسالتك", "Write your message", "Mesajınızı yazın", "پیام خود را بنویسید"], "norecent": ["هێشتا هیچ نییە", "لا شيء بعد", "Nothing yet", "Henüz yok", "هنوز چیزی نیست"], "tmsg": ["نامە", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "tlist": ["ناوەکان", "الأسماء", "Contacts", "Kişiler", "مخاطبین"], "tcall": ["پەیوەندی", "الاتصال", "Calls", "Arama", "تماس"], "noperm": ["مۆڵەتی کۆنتاکت بدە", "اسمح بالوصول إلى جهات الاتصال", "Allow contacts permission", "Kişiler iznini verin", "اجازه دسترسی به مخاطبین را بدهید"], "import": ["هێنانی ناوەکانی مۆبایل", "استيراد أسماء الهاتف", "Import phone contacts", "Telefon kişilerini aktar", "وارد کردن مخاطبین گوشی"], "none": ["هیچ شتێک هەڵنەبژێردراوە", "لم يتم تحديد شيء", "Nothing selected", "Seçim yok", "چیزی انتخاب نشده"], "badfile": ["فایلەکە دروست نییە", "الملف غير صالح", "Invalid file", "Geçersiz dosya", "فایل نامعتبر است"], "all": ["هەموو", "الكل", "All", "Tümü", "همه"], "share": ["شێرکردن", "مشاركة", "Share", "Paylaş", "اشتراک"], "select": ["هەڵبژاردن و شێرکردن", "تحديد ومشاركة", "Select and share", "Seç ve paylaş", "انتخاب و اشتراک"], "restore": ["گەڕاندنەوەی ناوەکان", "استعادة الأسماء", "Restore contacts", "Kişileri geri yükle", "بازیابی مخاطبین"], "backup": ["خەزنکردن لە Drive یان فایل", "حفظ في Drive أو ملف", "Back up to Drive or file", "Drive veya dosyaya yedekle", "پشتیبان در Drive یا فایل"], "shareapp": ["شێرکردنی ئەپ", "مشاركة التطبيق", "Share app", "Uygulamayı paylaş", "اشتراک برنامه"], "version": ["وەشانی ئەپ", "الإصدار", "Version", "Sürüm", "نسخه"], "contactme": ["پەیوەندیم پێوە بکە", "تواصل معي", "Contact me", "Bana ulaşın", "تماس با من"], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar", "تنظیمات"], "title": ["پەیوەند","پەیوەند","Peywend","Peywend","پەیوەند"], "count": ["کۆنتاکت", "جهة اتصال", "contacts", "kişi", "مخاطب"], "search": ["گەڕان بە ناو یان ژمارە", "ابحث بالاسم أو الرقم", "Search name or number", "İsim veya numara ara", "جستجوی نام یا شماره"], "me": ["زانیارییەکانم", "ملفي الشخصي", "My profile", "Profilim", "نمایه من"], "tap": ["بۆ گۆڕین کرتە بکە", "اضغط للتعديل", "Tap to edit", "Düzenlemek için dokunun", "برای ویرایش لمس کنید"], "empty": ["هیچ کۆنتاکتێک نییە", "لا توجد جهات اتصال", "No contacts", "Kişi yok", "مخاطبی نیست"], "call": ["تەلەفۆن", "اتصال", "Call", "Ara", "تماس"], "sms": ["نامە", "رسالة", "Message", "Mesaj", "پیام"], "mail": ["پۆستی ئەلیکترۆنی", "البريد", "Email", "E-posta", "ایمیل"], "wa": ["واتسئاپ", "واتساب", "WhatsApp", "WhatsApp", "واتساپ"], "tg": ["تێلێگرام", "تيليجرام", "Telegram", "Telegram", "تلگرام"], "vb": ["ڤایبەر", "فايبر", "Viber", "Viber", "وایبر"], "sg": ["سیگناڵ", "سيجنال", "Signal", "Signal", "سیگنال"], "hint": ["کرتە لە ئەپێک بکە بۆ بینینی ئەکاونتەکە", "اضغط على تطبيق لرؤية الحساب", "Tap an app to see the account", "Hesabı görmek için bir uygulamaya dokunun", "برای دیدن حساب روی برنامه بزنید"], "edit": ["گۆڕانکاری", "تعديل", "Edit", "Düzenle", "ویرایش"], "del": ["سڕینەوە", "حذف", "Delete", "Sil", "حذف"], "sure": ["دووبارە کرتە بکە بۆ سڕینەوە", "اضغط مرة أخرى للحذف", "Tap again to delete", "Silmek için tekrar dokunun", "برای حذف دوباره بزنید"], "new": ["کۆنتاکتی نوێ", "جهة اتصال جديدة", "New contact", "Yeni kişi", "مخاطب جدید"], "name": ["ناو", "الاسم", "Name", "Ad", "نام"], "phone": ["ژمارەی مۆبایل", "رقم الهاتف", "Phone number", "Telefon numarası", "شماره موبایل"], "save": ["خەزنکردن", "حفظ", "Save", "Kaydet", "ذخیره"], "close": ["داخستن", "إغلاق", "Close", "Kapat", "بستن"], "nonum": ["ژمارە نییە", "لا يوجد رقم", "No number", "Numara yok", "شماره‌ای نیست"], "nomail": ["پۆستی ئەلیکترۆنی نییە", "لا يوجد بريد", "No email", "E-posta yok", "ایمیلی نیست"], "needname": ["ناو یان ژمارە بنووسە", "اكتب اسمًا أو رقمًا", "Enter a name or number", "Ad veya numara girin", "نام یا شماره بنویسید"], "saved": ["خەزن کرا", "تم الحفظ", "Saved", "Kaydedildi", "ذخیره شد"], "deleted": ["سڕایەوە", "تم الحذف", "Deleted", "Silindi", "حذف شد"], "auto": ["ژمارە: بەپێی زمان", "الأرقام: حسب اللغة", "Numbers: auto", "Rakamlar: otomatik", "اعداد: خودکار"]};
+const T = {"tmsgtone": ["لەحنی نامە و ئاگادارکردنەوە", "نغمة الرسائل والإشعارات", "Message and notification tone", "Mesaj ve bildirim sesi", "صدای پیام و اعلان"], "tspecial": ["تایبەتی پەیوەند", "نغمة التطبيق", "Peywend special", "Peywend özel", "ویژه برنامه"], "tclassic": ["کلاسیک و ڕۆشنبیرانە", "كلاسيكية", "Classical", "Klasik", "کلاسیک"], "tloud": ["دەنگ بەرز", "صوت عالٍ", "Loud", "Yüksek sesli", "صدای بلند"], "tcalm": ["هێمن و سادە", "هادئة", "Calm", "Sakin", "آرام"], "copy": ["کۆپی", "نسخ", "Copy", "Kopyala", "کپی"], "copied": ["کۆپی کرا", "تم النسخ", "Copied", "Kopyalandı", "کپی شد"], "pick": ["هەڵبژاردن", "تحديد", "Select", "Seç", "انتخاب"], "ringtone": ["ئاوازی زەنگ", "نغمة الرنين", "Ringtone", "Zil sesi", "آهنگ زنگ"], "set": ["دانان", "تعيين", "Set", "Ayarla", "تنظیم"], "toneok": ["کرا بە ئاوازی زەنگ", "تم تعيين النغمة", "Ringtone set", "Zil sesi ayarlandı", "آهنگ زنگ تنظیم شد"], "toneperm": ["مۆڵەت بدە، پاشان دووبارە دانان بکە", "اسمح ثم اضغط تعيين مرة أخرى", "Allow, then tap Set again", "İzin verin, sonra tekrar dokunun", "اجازه دهید و دوباره بزنید"], "tonefail": ["نەتوانرا دابنرێت", "تعذر التعيين", "Could not set", "Ayarlanamadı", "تنظیم نشد"], "hist": ["تۆمار", "السجل", "History", "Geçmiş", "تاریخچه"], "keys": ["ژمارەکان", "لوحة الأرقام", "Keypad", "Tuşlar", "شماره‌گیر"], "fall": ["هەموو", "الكل", "All", "Tümü", "همه"], "fmiss": ["لەدەستچوو", "الفائتة", "Missed", "Cevapsız", "بی‌پاسخ"], "fin": ["هاتوو", "الواردة", "Incoming", "Gelen", "ورودی"], "fout": ["کردوومە", "الصادرة", "Outgoing", "Giden", "خروجی"], "cin": ["هاتوو", "واردة", "Incoming", "Gelen", "ورودی"], "cout": ["من کردوومە", "صادرة", "Outgoing", "Giden", "خروجی"], "cmiss": ["هاتووە و وەڵام نەدراوە", "فائتة", "Missed", "Cevapsız", "بی‌پاسخ"], "crej": ["ڕەتکراوەتەوە", "مرفوضة", "Declined", "Reddedildi", "رد شده"], "cblock": ["بلۆککراو", "محظورة", "Blocked", "Engellendi", "مسدود"], "cnone": ["کردوومە، وەڵام نەدرایەوە", "صادرة، لم يُرد", "Outgoing, no answer", "Giden, yanıt yok", "خروجی، بی‌جواب"], "today": ["ئەمڕۆ", "اليوم", "Today", "Bugün", "امروز"], "yday": ["دوێنێ", "أمس", "Yesterday", "Dün", "دیروز"], "allowlog": ["ڕێگە بە بینینی تۆمار بدە", "اسمح بعرض سجل المكالمات", "Allow call history", "Arama geçmişine izin ver", "اجازه نمایش تاریخچه"], "unknown": ["ژمارەی نەناسراو", "رقم خاص", "Unknown number", "Bilinmeyen numara", "شماره ناشناس"], "gtitle": ["پاشەکەوت لە هەژماری گووگڵ", "النسخ إلى حساب Google", "Google account backup", "Google hesabına yedek", "پشتیبان در حساب Google"], "gsignin": ["چوونەژوورەوە بە گووگڵ", "تسجيل الدخول بـ Google", "Sign in with Google", "Google ile giriş", "ورود با Google"], "gnow": ["ئێستا پاشەکەوت بکە", "انسخ الآن", "Back up now", "Şimdi yedekle", "اکنون پشتیبان بگیر"], "gout": ["دەرچوون", "خروج", "Sign out", "Çıkış", "خروج"], "gdesc": ["ناوەکانت پارێزراو دەبن", "احفظ أسماءك بأمان", "Keep your contacts safe", "Kişilerinizi güvende tutun", "مخاطبین خود را امن نگه دارید"], "gfail": ["پەیوەندی بە گووگڵەوە سەرنەکەوت", "تعذر الاتصال بـ Google", "Google connection failed", "Google bağlantısı başarısız", "اتصال به Google ناموفق بود"], "gapp": ["لەناو ئەپی ئەندرۆیددا کار دەکات", "يعمل داخل تطبيق أندرويد", "Works in the Android app", "Android uygulamasında çalışır", "در برنامه اندروید کار می‌کند"], "glast": ["دوایین پاشەکەوت", "آخر نسخة", "Last backup", "Son yedek", "آخرین پشتیبان"], "general": ["گشتی", "عام", "General", "Genel", "عمومی"], "language": ["زمان", "اللغة", "Language", "Dil", "زبان"], "numbers": ["ژمارەکان", "الأرقام", "Numbers", "Rakamlar", "اعداد"], "theme": ["ڕووکار", "المظهر", "Theme", "Tema", "پوسته"], "tauto": ["خۆکار", "تلقائي", "Auto", "Oto", "خودکار"], "tlight": ["ڕووناک", "فاتح", "Light", "Açık", "روشن"], "tdark": ["تاریک", "داكن", "Dark", "Koyu", "تیره"], "files": ["فایل و پاشەکەوت", "الملفات والنسخ", "Files and backup", "Dosya ve yedek", "فایل و پشتیبان"], "about": ["دەربارە", "حول", "About", "Hakkında", "درباره"], "inbox": ["نامەکان", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "showsms": ["پیشاندانی نامەکانم", "عرض رسائلي", "Show my messages", "Mesajlarımı göster", "نمایش پیام‌ها"], "reply": ["وەڵامدانەوە", "رد", "Reply", "Yanıtla", "پاسخ"], "send": ["ناردن", "إرسال", "Send", "Gönder", "ارسال"], "write": ["نامەکەت بنووسە", "اكتب رسالتك", "Write your message", "Mesajınızı yazın", "پیام خود را بنویسید"], "norecent": ["هێشتا هیچ نییە", "لا شيء بعد", "Nothing yet", "Henüz yok", "هنوز چیزی نیست"], "tmsg": ["نامە", "الرسائل", "Messages", "Mesajlar", "پیام‌ها"], "tlist": ["ناوەکان", "الأسماء", "Contacts", "Kişiler", "مخاطبین"], "tcall": ["پەیوەندی", "الاتصال", "Calls", "Arama", "تماس"], "noperm": ["مۆڵەتی کۆنتاکت بدە", "اسمح بالوصول إلى جهات الاتصال", "Allow contacts permission", "Kişiler iznini verin", "اجازه دسترسی به مخاطبین را بدهید"], "import": ["هێنانی ناوەکانی مۆبایل", "استيراد أسماء الهاتف", "Import phone contacts", "Telefon kişilerini aktar", "وارد کردن مخاطبین گوشی"], "none": ["هیچ شتێک هەڵنەبژێردراوە", "لم يتم تحديد شيء", "Nothing selected", "Seçim yok", "چیزی انتخاب نشده"], "badfile": ["فایلەکە دروست نییە", "الملف غير صالح", "Invalid file", "Geçersiz dosya", "فایل نامعتبر است"], "all": ["هەموو", "الكل", "All", "Tümü", "همه"], "share": ["شێرکردن", "مشاركة", "Share", "Paylaş", "اشتراک"], "select": ["هەڵبژاردن و شێرکردن", "تحديد ومشاركة", "Select and share", "Seç ve paylaş", "انتخاب و اشتراک"], "restore": ["گەڕاندنەوەی ناوەکان", "استعادة الأسماء", "Restore contacts", "Kişileri geri yükle", "بازیابی مخاطبین"], "backup": ["خەزنکردن لە Drive یان فایل", "حفظ في Drive أو ملف", "Back up to Drive or file", "Drive veya dosyaya yedekle", "پشتیبان در Drive یا فایل"], "shareapp": ["شێرکردنی ئەپ", "مشاركة التطبيق", "Share app", "Uygulamayı paylaş", "اشتراک برنامه"], "version": ["وەشانی ئەپ", "الإصدار", "Version", "Sürüm", "نسخه"], "contactme": ["پەیوەندیم پێوە بکە", "تواصل معي", "Contact me", "Bana ulaşın", "تماس با من"], "settings": ["ڕێکخستن", "الإعدادات", "Settings", "Ayarlar", "تنظیمات"], "title": ["پەیوەند","پەیوەند","Peywend","Peywend","پەیوەند"], "count": ["کۆنتاکت", "جهة اتصال", "contacts", "kişi", "مخاطب"], "search": ["گەڕان بە ناو یان ژمارە", "ابحث بالاسم أو الرقم", "Search name or number", "İsim veya numara ara", "جستجوی نام یا شماره"], "me": ["زانیارییەکانم", "ملفي الشخصي", "My profile", "Profilim", "نمایه من"], "tap": ["بۆ گۆڕین کرتە بکە", "اضغط للتعديل", "Tap to edit", "Düzenlemek için dokunun", "برای ویرایش لمس کنید"], "empty": ["هیچ کۆنتاکتێک نییە", "لا توجد جهات اتصال", "No contacts", "Kişi yok", "مخاطبی نیست"], "call": ["تەلەفۆن", "اتصال", "Call", "Ara", "تماس"], "sms": ["نامە", "رسالة", "Message", "Mesaj", "پیام"], "mail": ["پۆستی ئەلیکترۆنی", "البريد", "Email", "E-posta", "ایمیل"], "wa": ["واتسئاپ", "واتساب", "WhatsApp", "WhatsApp", "واتساپ"], "tg": ["تێلێگرام", "تيليجرام", "Telegram", "Telegram", "تلگرام"], "vb": ["ڤایبەر", "فايبر", "Viber", "Viber", "وایبر"], "sg": ["سیگناڵ", "سيجنال", "Signal", "Signal", "سیگنال"], "hint": ["کرتە لە ئەپێک بکە بۆ بینینی ئەکاونتەکە", "اضغط على تطبيق لرؤية الحساب", "Tap an app to see the account", "Hesabı görmek için bir uygulamaya dokunun", "برای دیدن حساب روی برنامه بزنید"], "edit": ["گۆڕانکاری", "تعديل", "Edit", "Düzenle", "ویرایش"], "del": ["سڕینەوە", "حذف", "Delete", "Sil", "حذف"], "sure": ["دووبارە کرتە بکە بۆ سڕینەوە", "اضغط مرة أخرى للحذف", "Tap again to delete", "Silmek için tekrar dokunun", "برای حذف دوباره بزنید"], "new": ["کۆنتاکتی نوێ", "جهة اتصال جديدة", "New contact", "Yeni kişi", "مخاطب جدید"], "name": ["ناو", "الاسم", "Name", "Ad", "نام"], "phone": ["ژمارەی مۆبایل", "رقم الهاتف", "Phone number", "Telefon numarası", "شماره موبایل"], "save": ["خەزنکردن", "حفظ", "Save", "Kaydet", "ذخیره"], "close": ["داخستن", "إغلاق", "Close", "Kapat", "بستن"], "nonum": ["ژمارە نییە", "لا يوجد رقم", "No number", "Numara yok", "شماره‌ای نیست"], "nomail": ["پۆستی ئەلیکترۆنی نییە", "لا يوجد بريد", "No email", "E-posta yok", "ایمیلی نیست"], "needname": ["ناو یان ژمارە بنووسە", "اكتب اسمًا أو رقمًا", "Enter a name or number", "Ad veya numara girin", "نام یا شماره بنویسید"], "saved": ["خەزن کرا", "تم الحفظ", "Saved", "Kaydedildi", "ذخیره شد"], "deleted": ["سڕایەوە", "تم الحذف", "Deleted", "Silindi", "حذف شد"], "auto": ["بەپێی زمان", "حسب اللغة", "Auto", "Otomatik", "خودکار"]};
 let texts = [], photos = null;
 function photoOf(phone) {
   if (!photos && window.Native && Native.photos && Native.hasContacts()) photos = new Map(JSON.parse(Native.photos()).map(([n, u]) => [intl(n), u]));
@@ -223,10 +340,12 @@ function applyLang() {
   document.title = tr('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = tr(e.dataset.t));
   document.querySelectorAll('[data-p]').forEach(e => e.placeholder = tr(e.dataset.p));
-  document.getElementById('ver').textContent = ku('3.0');
+  document.getElementById('ver').textContent = ku('4.0');
   render();
   renderRecent();
   renderInbox();
+  gShow();
+  renderLog();
 }
 let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
 let profile = JSON.parse(localStorage.getItem('profile') || '{"name":"پرۆفایلی من","phone":"","email":""}');
@@ -236,6 +355,7 @@ const colors = [['#8a75ff','#5137d8'],['#38b6ff','#1666f0'],['#2fd58a','#0e9f7a'
 function save() {
   localStorage.setItem('contacts', JSON.stringify(contacts));
   localStorage.setItem('profile', JSON.stringify(profile));
+  gLater();
 }
 
 function toast(msg) {
@@ -269,7 +389,7 @@ function render() {
     const l = group(c) < 2 ? c.name.match(/\p{L}/u)[0].toUpperCase() : '#';
     const head = l !== last ? `<div class="letter">${esc(l)}</div>` : '';
     last = l;
-    return head + `<div class="contact${sel && sel.has(i) ? ' on' : ''}" onclick="showActions(${i})">
+    return head + `<div class="contact${sel && sel.has(i) ? ' on' : ''}" data-i="${i}" onclick="showActions(${i})">
       ${photoOf(c.phone) ? `<img class="c-avatar" alt="" src="${photoOf(c.phone)}">` : `<div class="c-avatar" style="background:${colors[i % colors.length]}">${esc(l)}</div>`}
       <b dir="auto">${esc(label(c))}</b>${!sel && c.phone ? `<button class="qc" aria-label="call" onclick="event.stopPropagation(); quickCall(${i})"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>` : ''}</div>`;
   }).join('');
@@ -329,9 +449,9 @@ function label(c) { return group(c) < 2 ? c.name : ku(c.phone || c.name); }
 
 let sel = null;
 const APP_URL = '__APP_URL__';
-function startSelect() { showTab('list'); sel = new Set(); closeSheets(); bar.style.display = 'flex'; render(); }
-function stopSelect() { if (!sel) return; sel = null; bar.style.display = 'none'; render(); }
-function selectAll() { sel = new Set(contacts.map((c, i) => i)); render(); }
+function startSelect() { showTab('list'); sel = new Set(); closeSheets(); bar.style.display = 'flex'; document.body.classList.add('selecting'); render(); }
+function stopSelect() { if (!sel) return; sel = null; bar.style.display = 'none'; document.body.classList.remove('selecting'); render(); }
+function selectAll() { sel = new Set([...list.querySelectorAll('.contact')].map(e => +e.dataset.i)); render(); }
 
 async function sendFile(name, text, type) {
   const P = window.Capacitor && window.Capacitor.Plugins;
@@ -363,14 +483,67 @@ async function restore(input) {
   } catch (e) { toast(tr('badfile')); }
   input.value = '';
 }
-function shareSel() {
-  if (!sel.size) return toast(tr('none'));
+function shareCards(people) {
   const v = t => t.replace(/([\\;,])/g, '\\$1');
-  const cards = [...sel].map(i => contacts[i]).map(c =>
+  const cards = people.map(c =>
     ['BEGIN:VCARD', 'VERSION:3.0', 'N:;' + v(c.name || c.phone) + ';;;', 'FN:' + v(c.name || c.phone),
      c.phone && 'TEL;TYPE=CELL:' + v(c.phone), c.email && 'EMAIL:' + v(c.email), 'END:VCARD'].filter(Boolean).join('\r\n'));
   sendFile('contacts.vcf', cards.join('\r\n'), 'text/vcard');
 }
+function shareSel() {
+  if (!sel.size) return toast(tr('none'));
+  shareCards([...sel].map(i => contacts[i]));
+}
+const lines = people => people.map(c => [c.name, c.phone, c.email].filter(Boolean).join('\n')).join('\n\n');
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const a = document.createElement('textarea');
+    a.value = text; document.body.append(a); a.select(); document.execCommand('copy'); a.remove();
+  }
+  toast(tr('copied'));
+}
+function copySel() {
+  if (!sel.size) return toast(tr('none'));
+  copyText(lines([...sel].map(i => contacts[i])));
+  stopSelect();
+}
+// پەنجە لەسەر ناوێک ڕابگرە بۆ دەستپێکردنی هەڵبژاردن
+document.addEventListener('contextmenu', e => {
+  const row = e.target.closest('#list .contact');
+  if (!row) return;
+  e.preventDefault();
+  if (!sel) startSelect();
+  sel.add(+row.dataset.i); render();
+});
+
+// ئاوازی زەنگ
+const TONE_NAMES = ['شەپۆل', 'بەیانی', 'کانیاو', 'پرێلوودی باخ', 'تیشک', 'ئاگر', 'ڕەشەبا', 'ئاهەنگ', 'مانگەشەو', 'خەو', 'پەیوەند ★', 'دڵۆپی ئاو', 'بڵق', 'تەقەی دار', 'ماریمبا', 'کالیمبا', 'لەرە', 'نەی', 'زەنگی قووڵ', 'چەنگ', 'لێدانی دەرگا'];
+const TONE_GROUPS = { 12: 'tmsgtone', 11: 'tspecial', 1: 'tclassic', 5: 'tloud', 9: 'tcalm' };
+const TONE_ORDER = [11, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+// ١٢ بەرەو سەرەوە لەحنی نامەن
+const toneKey = i => i > 11 ? 'msgtone' : 'tone';
+let playing = 0, stopAt = 0;
+function renderTones() {
+  toneList.innerHTML = TONE_ORDER.map((i, pos) => { const n = TONE_NAMES[i - 1], chosen = +localStorage.getItem(toneKey(i)); return `${TONE_GROUPS[i] ? `<div class="sec">${tr(TONE_GROUPS[i])}</div>` : ''}<div class="tone${chosen === i ? ' on' : ''}"><button onclick="playTone(${i})" aria-label="play">${playing === i ? '■' : '▶'}</button><b>${i > 10 ? '' : ku(i) + '. '}${n}</b><button class="set" onclick="setTone(${i})">${chosen === i ? '✓' : tr('set')}</button></div>`; }).join('');
+}
+function openTones() { closeSheets(); renderTones(); toneOverlay.classList.add('show'); }
+function stopTone() { clearTimeout(stopAt); playing = 0; if (window.Native && Native.stopTone) Native.stopTone(); }
+function playTone(i) {
+  if (!window.Native || !Native.playTone) return toast(tr('gapp'));
+  const same = playing === i;
+  stopTone();
+  if (!same) { Native.playTone(i); playing = i; stopAt = setTimeout(() => { playing = 0; renderTones(); }, 14000); }
+  renderTones();
+}
+function setTone(i) {
+  if (!window.Native || !Native.setTone) return toast(tr('gapp'));
+  const r = Native.setTone(i, TONE_NAMES[i - 1]);
+  if (r === 'ok') localStorage.setItem(toneKey(i), i);
+  toast(tr(r === 'ok' ? 'toneok' : r === 'perm' ? 'toneperm' : 'tonefail'));
+  renderTones();
+}
+
 async function shareApp() {
   const url = APP_URL.startsWith('http') ? APP_URL : 'https://t.me/osamanzeermustafa';
   const P = window.Capacitor && window.Capacitor.Plugins;
@@ -430,17 +603,83 @@ function renderRecent() {
   }
 }
 function pick(type, n) {
-  if (type === 'call') { dial.value = n; dial.oninput(); } else mNum.value = n;
+  if (type === 'call') { dial.value = n; dialChanged(); } else mNum.value = n;
   scrollTo(0, 0);
 }
 function showTab(t) {
   stopSelect();
   document.body.dataset.tab = t;
   if (t === 'msg') renderInbox();
+  if (t === 'call') setView('log');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   renderRecent();
 }
-function tap(k) { dial.value += k; dial.oninput(); }
+// تۆماری پەیوەندییەکان
+let logFilter = 'all';
+function setView(v) {
+  document.body.dataset.view = v;
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  scrollTo(0, 0);
+  if (v === 'log') renderLog();
+}
+const ARROWS = { in: 'M17 7 7 17M15 17H7V9', out: 'M7 17 17 7M9 7h8v8', x: 'M7 7l10 10M17 7 7 17' };
+// جۆرەکانی ئەندرۆید: 1 هاتوو، 2 کردوومە، 3 لەدەستچوو، 5 ڕەتکراو، 6 بلۆک
+function kind(c) {
+  if (c.t === 2) return c.s ? ['cout', 'out', '#1666f0', 'out'] : ['cnone', 'out', '#e8890c', 'out'];
+  if (c.t === 3) return ['cmiss', 'x', '#e5484d', 'miss'];
+  if (c.t === 5) return ['crej', 'x', '#e8890c', 'in'];
+  if (c.t === 6) return ['cblock', 'x', '#6b7690', 'in'];
+  return ['cin', 'in', '#0e9f5c', 'in'];
+}
+function dayName(d) {
+  const t = new Date(d), y = new Date(), p = x => String(x).padStart(2, '0');
+  const date = ku(t.getFullYear() + '/' + p(t.getMonth() + 1) + '/' + p(t.getDate()));
+  if (t.toDateString() === y.toDateString()) return tr('today') + ' · ' + date;
+  y.setDate(y.getDate() - 1);
+  return t.toDateString() === y.toDateString() ? tr('yday') + ' · ' + date : date;
+}
+const clock = d => { const t = new Date(d), p = x => String(x).padStart(2, '0'); return ku(p(t.getHours()) + ':' + p(t.getMinutes())); };
+const length = s => ku(Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'));
+function renderLog() {
+  filters.innerHTML = ['all', 'miss', 'in', 'out'].map(f => `<button class="${f === logFilter ? 'on' : ''}" onclick="logFilter='${f}'; renderLog()">${tr('f' + f)}</button>`).join('');
+  if (!window.Native || !Native.callLog) { logList.innerHTML = `<div class="empty">${tr('gapp')}</div>`; return; }
+  if (!Native.hasCallLog()) { logList.innerHTML = `<button class="btn" onclick="Native.askCallLog()">${tr('allowlog')}</button>`; return; }
+  const names = new Map(contacts.filter(c => c.name && c.phone).map(c => [intl(c.phone), c.name]));
+  let day = '';
+  logList.innerHTML = JSON.parse(Native.callLog()).map(c => {
+    const [label, arrow, color, group] = kind(c);
+    if (logFilter !== 'all' && logFilter !== group) return '';
+    const name = names.get(intl(c.n)) || c.c, shown = name || (c.n ? ku(c.n) : tr('unknown'));
+    const d = dayName(c.d), head = d !== day ? `<div class="day">${d}</div>` : '';
+    day = d;
+    const photo = photoOf(c.n), first = (name || '').match(/\p{L}/u);
+    return head + `<div class="log${group === 'miss' ? ' miss' : ''}" style="--k:${color}" data-n="${esc(c.n)}" onclick="openNumber(this.dataset.n)">
+      ${photo ? `<img class="c-avatar" alt="" src="${photo}">` : `<div class="c-avatar">${esc(first ? first[0].toUpperCase() : '#')}</div>`}
+      <span><b><bdi>${esc(shown)}</bdi></b><small><svg viewBox="0 0 24 24"><path d="${ARROWS[arrow]}"/></svg><em>${tr(label)}</em>${c.s ? ' · ' + length(c.s) : ''}</small>${name && c.n ? `<small><bdi dir="ltr">${esc(ku(c.n))}</bdi></small>` : ''}</span>
+      <time>${clock(c.d)}</time>${c.n ? `<button class="qc" aria-label="call" onclick="event.stopPropagation(); callNumber(this.parentElement.dataset.n)"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>` : ''}</div>`;
+  }).join('') || `<div class="empty">${tr('norecent')}</div>`;
+}
+function openNumber(n) { if (!n) return; setView('pad'); dial.value = n; dialChanged(); }
+function callNumber(n) { addRecent('call', n); phoneCall(n); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.view === 'log') renderLog(); });
+
+function tap(k) { dial.value += k; dialChanged(); if (navigator.vibrate) navigator.vibrate(12); }
+// ناوی کۆنتاکت لە کاتی نووسینی ژمارەدا دەردەکەوێت
+let match = null;
+function dialChanged() {
+  const n = intl(dial.value).replace(/^0/, '');
+  match = n.length >= 3 ? contacts.find(c => c.name && c.phone && intl(c.phone).includes(n)) : null;
+  dname.textContent = match ? match.name : '';
+  dialApps.innerHTML = appLinks(dial.value);
+  pcall.classList.toggle('typing', !!dialApps.innerHTML);
+}
+function useMatch() { if (match) { dial.value = match.phone; dialChanged(); } }
+// کرتە: سڕینەوەی یەک ژمارە، ڕاگرتن: سڕینەوەی هەمووی
+let held = 0;
+const unhold = () => clearTimeout(held);
+bksp.addEventListener('pointerdown', () => held = setTimeout(() => { dial.value = ''; dialChanged(); }, 600));
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) bksp.addEventListener(ev, unhold);
+bksp.addEventListener('click', () => { dial.value = dial.value.slice(0, -1); dialChanged(); });
 function quickCall(i) {
   const p = contacts[i].phone;
   addRecent('call', p);
@@ -488,9 +727,10 @@ function phoneCall(n) {
   if (window.Native) Native.call(n);
   else location.href = 'tel:' + encodeURIComponent(n).replace('%2B', '+');
 }
-function dialFromIntent(n) { closeSheets(); showTab('call'); dial.value = n; dial.oninput(); }
+function dialFromIntent(n) { closeSheets(); showTab('call'); setView('pad'); dial.value = n; dialChanged(); }
 
 function closeSheets() {
+  stopTone();
   document.querySelectorAll('.overlay').forEach(o => o.classList.remove('show'));
 }
 
@@ -548,7 +788,7 @@ function saveContact() {
   if (editIdx === null) contacts.push({name, phone, email});
   else { if (keyOf(contacts[editIdx]) !== keyOf({name, phone, email})) forget(contacts[editIdx]); contacts[editIdx] = {name, phone, email}; }
   save(); render(); closeSheets();
-  toast('پاشەکەوت کرا');
+  toast(tr('saved'));
 }
 
 function openProfile() {
@@ -565,7 +805,77 @@ function saveProfile() {
   toast(tr('saved'));
 }
 
+// ڕووکار
+function setTheme(v) {
+  localStorage.setItem('theme', v);
+  if (v === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+
+// پاشەکەوتی گووگڵ: فایلێک لە بوخچەی شاراوەی ئەپ لە Google Drive
+const DRIVE = 'https://www.googleapis.com/drive/v3', FILE = 'peywend-backup.json';
+let gWait = null, gBusy = false, gTimer = 0;
+window.onGoogle = token => { if (gWait) gWait(token); gWait = null; };
+const gToken = ask => new Promise(done => { gWait = done; Native.googleToken(ask); });
+
+function gShow() {
+  const mail = localStorage.getItem('gmail'), at = +localStorage.getItem('gtime');
+  gcard.classList.toggle('on', !!mail);
+  gmail.textContent = mail || tr('gdesc');
+  gtime.textContent = mail && at ? tr('glast') + ': ' + when(at) : '';
+}
+async function gApi(token, url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + token, ...opts.headers } });
+  if (!r.ok) throw new Error(r.status + ' ' + await r.text());
+  return r.json();
+}
+// سەرەتا هی Drive دەهێنێت و تێکەڵی دەکات، پاشان دەینێرێتەوە، بۆ ئەوەی هیچ ناوێک نەفەوتێت
+async function gSync(ask) {
+  if (!window.Native || !Native.googleToken) { if (ask) toast(tr('gapp')); return; }
+  if (gBusy) return;
+  gBusy = true; gcard.classList.add('busy');
+  try {
+    const token = await gToken(ask);
+    if (!token) { if (ask) toast(tr('gfail')); return; }
+    const me = await gApi(token, DRIVE + '/about?fields=user(emailAddress)');
+    const found = await gApi(token, DRIVE + '/files?spaces=appDataFolder&orderBy=modifiedTime%20desc&fields=files(id)&q=' + encodeURIComponent(`name='${FILE}'`));
+    let id = found.files[0] && found.files[0].id;
+    if (id) {
+      const d = await gApi(token, `${DRIVE}/files/${id}?alt=media`);
+      const have = new Set(contacts.map(keyOf)), skip = new Set(removed);
+      for (const x of d.contacts || []) {
+        const c = { name: String(x.name || ''), phone: String(x.phone || ''), email: String(x.email || '') }, k = keyOf(c);
+        if (k && !have.has(k) && !skip.has(k)) { contacts.push(c); have.add(k); }
+      }
+      const p = d.profile || {};
+      if (!profile.phone && !profile.email && (p.phone || p.email))
+        profile = { name: String(p.name || ''), phone: String(p.phone || ''), email: String(p.email || '') };
+    } else {
+      id = (await gApi(token, DRIVE + '/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: FILE, parents: ['appDataFolder'] }) })).id;
+    }
+    localStorage.setItem('contacts', JSON.stringify(contacts));
+    localStorage.setItem('profile', JSON.stringify(profile));
+    await gApi(token, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contacts, profile }) });
+    localStorage.setItem('gmail', me.user.emailAddress);
+    localStorage.setItem('gtime', Date.now());
+    render();
+    if (ask) toast(tr('saved'));
+  } catch (e) { console.log(e); if (ask) toast(tr('gfail')); }
+  finally { gBusy = false; gcard.classList.remove('busy'); gShow(); }
+}
+function gLater() {
+  if (!localStorage.getItem('gmail')) return;
+  clearTimeout(gTimer);
+  gTimer = setTimeout(() => gSync(false), 4000);
+}
+function gSignOut() {
+  localStorage.removeItem('gmail'); localStorage.removeItem('gtime');
+  clearTimeout(gTimer); gShow();
+}
+
 fLang.value = lang; fNum.value = numMode; applyLang();
+setTheme(localStorage.getItem('theme') || 'auto');
+gLater();
 showTab('list');
 importPhone(false);
 const first = window.Native && Native.pending();

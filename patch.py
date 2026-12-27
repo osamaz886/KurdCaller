@@ -34,6 +34,16 @@ extra = '''<activity android:name=".CallActivity" android:exported="false" andro
 </service>
 </application>'''
 s = s.replace('</application>', extra)
-names = ['READ_CONTACTS', 'WRITE_CONTACTS', 'CALL_PHONE', 'USE_FULL_SCREEN_INTENT', 'POST_NOTIFICATIONS', 'WAKE_LOCK', 'READ_SMS']
+names = ['READ_CONTACTS', 'WRITE_CONTACTS', 'CALL_PHONE', 'USE_FULL_SCREEN_INTENT', 'POST_NOTIFICATIONS', 'WAKE_LOCK', 'READ_SMS', 'VIBRATE', 'READ_CALL_LOG', 'WRITE_SETTINGS']
 s = s.replace('</manifest>', ''.join(map(perm, names)) + '</manifest>')
 open(p, 'w', encoding='utf-8').write(s)
+
+# کتێبخانەی چوونەژوورەوەی گووگڵ
+g = 'android/app/build.gradle'
+s = open(g, encoding='utf-8').read()
+s = s.replace('dependencies {', "dependencies {\n    implementation 'com.google.android.gms:play-services-auth:21.2.0'", 1)
+open(g, 'w', encoding='utf-8').write(s)
+
+# ئاوازەکانی زەنگ
+import tones
+tones.make('android/app/src/main/res/raw')
