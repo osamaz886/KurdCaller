@@ -19,6 +19,7 @@ public class CallActivity extends Activity {
     private final Runnable tick = new Runnable() {
         @Override public void run() { showState(); timer.postDelayed(this, 1000); }
     };
+    private ImageView photo;
     private ImageButton mute, speaker, hold, keys, answer, end;
     private View avatar, pad, answerBox;
     private TextView endLabel;
@@ -49,6 +50,11 @@ public class CallActivity extends Activity {
         g.setShape(GradientDrawable.OVAL);
         face.setBackground(g);
         mid.addView(face, new FrameLayout.LayoutParams(dp(112), dp(112), Gravity.CENTER));
+        photo = new ImageView(this);
+        photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        photo.setBackground(circle(0x00000000));
+        photo.setClipToOutline(true);
+        mid.addView(photo, new FrameLayout.LayoutParams(dp(112), dp(112), Gravity.CENTER));
         avatar = ring;
         root.addView(ring, new LinearLayout.LayoutParams(dp(164), dp(164)));
 
@@ -160,6 +166,7 @@ public class CallActivity extends Activity {
         face.setText(name.codePoints().anyMatch(Character::isLetter) && !name.equals("ژمارەی نەناسراو")
                 ? new String(Character.toChars(name.codePointAt(0))) : "?");
         who.setText(name);
+        showPhoto(CallService.number(c));
         num.setText(CallService.number(c));
         showState();
         date.setText(CallService.dates.get(c));
@@ -173,6 +180,17 @@ public class CallActivity extends Activity {
         active(mute, au != null && au.isMuted());
         active(speaker, au != null && au.getRoute() == CallAudioState.ROUTE_SPEAKER);
         active(hold, s == Call.STATE_HOLDING);
+    }
+
+    private void showPhoto(String number) {
+        android.net.Uri found = null;
+        try (android.database.Cursor q = getContentResolver().query(android.net.Uri.withAppendedPath(
+                android.provider.ContactsContract.PhoneLookup.CONTENT_FILTER_URI, android.net.Uri.encode(number)),
+                new String[]{"photo_uri"}, null, null, null)) {
+            if (q != null && q.moveToFirst() && q.getString(0) != null) found = android.net.Uri.parse(q.getString(0));
+        } catch (Exception e) { /* بێ مۆڵەت */ }
+        photo.setImageURI(found);
+        photo.setVisibility(found == null ? View.GONE : View.VISIBLE);
     }
 
     private void showState() {

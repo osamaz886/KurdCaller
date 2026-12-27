@@ -41,6 +41,27 @@ public class MainActivity extends BridgeActivity {
         askRole();
     }
 
+    // وێنە بچووکەکانی کۆنتاکتەکان: [[ژمارە, وێنە], ...]
+    @JavascriptInterface
+    public String photos() {
+        org.json.JSONArray all = new org.json.JSONArray();
+        if (!hasContacts()) return all.toString();
+        try (android.database.Cursor c = getContentResolver().query(
+                android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                new String[]{"data1", "photo_thumb_uri"}, "photo_thumb_uri IS NOT NULL", null, null)) {
+            while (c != null && all.length() < 500 && c.moveToNext()) {
+                try (java.io.InputStream in = getContentResolver().openInputStream(Uri.parse(c.getString(1)))) {
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                    all.put(new org.json.JSONArray().put(c.getString(0)).put("data:image/jpeg;base64,"
+                            + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)));
+                } catch (Exception e) { /* وێنەی تێکچوو */ }
+            }
+        } catch (Exception e) { /* بێ مۆڵەت */ }
+        return all.toString();
+    }
+
     @JavascriptInterface
     public boolean hasSms() {
         return Build.VERSION.SDK_INT < 23
