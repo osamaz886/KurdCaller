@@ -24,21 +24,6 @@ jobs:
         run: |
           cp MainActivity.java CallService.java CallActivity.java android/app/src/main/java/com/osamaz/contacts/
           python3 patch.py
-      - uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: debug-keystore
-      - name: Signing key
-        env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-        run: |
-          if [ -n "$KEYSTORE_B64" ]; then
-            mkdir -p ~/.android
-            echo "$KEYSTORE_B64" | base64 -di > ~/.android/debug.keystore
-            keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA1
-          else
-            echo "::warning::KEYSTORE_B64 secret is missing, Google sign-in will not work"
-          fi
       - name: Logo
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
@@ -48,7 +33,17 @@ jobs:
             d=$res/mipmap-${p%:*}; s=${p#*:}
             for n in ic_launcher ic_launcher_round ic_launcher_foreground; do convert icon.png -resize ${s}x${s} $d/$n.png; done
           done
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build and sign
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          (cd android && chmod +x gradlew && ./gradlew assembleDebug)
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::KEYSTORE_B64 secret is missing"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -di > "$RUNNER_TEMP/key"
+          tool=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$tool" sign --ks "$RUNNER_TEMP/key" --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey "$apk"
+          "$tool" verify --print-certs "$apk" | grep SHA-1
       - uses: actions/upload-artifact@v4
         with:
           name: contacts-apk
